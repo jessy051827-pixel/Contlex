@@ -141,11 +141,40 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
 .tsel select{width:auto;max-width:100%}
 @media(max-width:600px){.eh{display:none}.er{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.er select{grid-column:1/-1}.et{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.et span:last-child{grid-column:1/-1}.tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tab{min-height:52px;font-size:14px}table{font-size:13px}th,td{padding:6px}.j td.ind{padding-left:16px}.nav .small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.cover{background:var(--band);color:#fff;text-align:center;padding:clamp(48px,9vh,96px) max(5vw,16px) clamp(40px,7vh,72px)}
+.cover .k{color:#e9dcc6;font-size:15px;letter-spacing:.04em}
+.cover h1{font-size:clamp(46px,9vw,84px);font-weight:800;color:#fff;margin:8px 0 12px}
+.cover p{color:#e7dcf5;font-size:clamp(17px,2.2vw,20px);max-width:44ch;margin:0 auto}
+.go{margin-top:30px;background:#fff;color:#3d2466;border:0;border-radius:10px;padding:15px 34px;font:700 18px "Libre Franklin",sans-serif;min-height:52px}
+.go:hover{background:#f4ede1}
+.cover .alt{display:block;margin:14px auto 0;background:none;border:0;color:#cbb8e6;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.stats{max-width:900px;margin:0 auto;padding:28px max(5vw,16px) 8px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.stat svg{width:28px;height:28px;color:var(--debe)}
+.stat b{display:block;font:800 22px "Libre Franklin",sans-serif;color:var(--ink);margin-top:6px}
+.stat span{color:var(--mute);font-size:15px}
+.home{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;margin-bottom:10px}
+.aviso{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 28px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
 </style>
 </head>
 <body>
+<section id="cover" hidden>
+  <div class="cover">
+    <div class="k">Contabilidad paso a paso · Ecuador</div>
+    <h1>Contlex</h1>
+    <p>Aprende contabilidad desde cero, nivel por nivel, con las normas del SRI.</p>
+    <button class="go" id="goBtn">Empezar →</button>
+    <button class="alt" id="restBtn" hidden>Ver todos los niveles</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg><b id="sN">10 niveles</b><span>de lo básico a auditoría</span></div>
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><b id="sE">39 ejercicios</b><span>de asientos con corrección</span></div>
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1M12 11h1M15 11h1M8 15h1M12 15h1M15 15h1"/></svg><b>Cifras 2026</b><span>IVA, renta e IESS</span></div>
+  </div>
+</section>
 <header class="top"><div class="in">
-  <div><h1>Contabilidad paso a paso</h1><p>Diez niveles, de cero a trabajar con personas naturales y empresas, bajo la normativa tributaria y laboral del Ecuador. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.</p></div>
+  <div><button class="home" id="homeBtn">← Inicio</button><h1>Contabilidad paso a paso</h1><p>Diez niveles, de cero a trabajar con personas naturales y empresas, bajo la normativa tributaria y laboral del Ecuador. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.</p></div>
   <div class="meter" aria-live="polite"><b id="pct">0 %</b> <span id="cnt">0 de 10 niveles aprobados</span><div class="bar"><i id="barI" style="width:0"></i></div></div>
 </div></header>
 <main class="wrap">
@@ -157,6 +186,7 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
   </nav>
   <section class="panel" id="panel" aria-live="polite"><p>Cargando el curso…</p></section>
 </main>
+<footer class="aviso">ⓘ Contenido educativo. Cifras actualizadas a 2026. Confirma siempre con el SRI antes de declarar.</footer>
 <script>
 /* Ayudas que usan los archivos de contenido */
 window.M=[];
@@ -824,6 +854,19 @@ addEventListener('keydown',e=>{if(st.view!=='curso'||st.quiz!=null||e.target.mat
 window.claude?.hot?.snapshot?.(()=>st);
 if(st.cur>=M.length)st.cur=0;
 draw();
+function cover(on){
+  $('cover').hidden=!on;document.querySelector('.top').hidden=on;document.querySelector('.wrap').hidden=on;
+  if(!on)return;
+  $('sN').textContent=M.length+' niveles';$('sE').textContent=(window.EJ||[]).length+' ejercicios';
+  const back=st.started||Object.keys(st.done).length>0||st.cur>0||st.les>0||st.step>0;
+  $('goBtn').textContent=back?(st.view==='taller'?'Continuar en el Taller →':'Continuar en el nivel '+(st.cur+1)+' →'):'Empezar →';
+  $('restBtn').hidden=!back;scrollTo(0,0);
+}
+const enter=()=>{st.started=true;save();cover(false);scrollTo(0,0)};
+$('goBtn').addEventListener('click',enter);
+$('restBtn').addEventListener('click',enter);
+$('homeBtn').addEventListener('click',()=>cover(true));
+cover(!(st.started||Object.keys(st.done).length>0||st.cur>0||st.les>0||st.step>0));
 }
 </script>
 </body>
