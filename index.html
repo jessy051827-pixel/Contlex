@@ -149,20 +149,20 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
 .go{margin-top:30px;background:#fff;color:#3d2466;border:0;border-radius:10px;padding:15px 34px;font:700 18px "Libre Franklin",sans-serif;min-height:52px}
 .go:hover{background:#f4ede1}
 .cover .alt{display:block;margin:14px auto 0;background:none;border:0;color:#cbb8e6;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-.lib{max-width:1000px;margin:0 auto;padding:24px max(5vw,16px) 8px}
-.lh{font:700 15px "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.02em}
-.lg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;align-items:start;text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
-.cc:hover{border-color:var(--debe);transform:translateY(-1px)}
-.cc .ic{grid-row:span 3;width:48px;height:48px;border-radius:12px;background:var(--lila);color:var(--debe);display:grid;place-items:center}
-.cc .ic svg{width:26px;height:26px}
+.lib{max-width:1180px;margin:0 auto;padding:24px max(5vw,16px) 8px}
+.lh{font:700 15px "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px}
+.lh small{font:400 13px "Source Sans 3",sans-serif}
+.lg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.cc{flex:1 0 230px;max-width:340px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+button.cc:hover{border-color:var(--debe);transform:translateY(-1px)}
+.cc .ic{width:44px;height:44px;border-radius:12px;background:var(--lila);color:var(--debe);display:grid;place-items:center;margin-bottom:6px}
+.cc .ic svg{width:24px;height:24px}
 .cc .k{color:var(--haber);font-size:12px;font-weight:600}.cc h3{font-size:17px;color:var(--ink);line-height:1.2}
 .cc .cm{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:8px}
 .bar2{flex:1;height:6px;background:var(--beige);border-radius:3px;overflow:hidden;min-width:40px}.bar2 i{display:block;height:100%;background:var(--debe)}
-.cc .go3{grid-column:1/-1;margin-top:8px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font:700 14px "Libre Franklin",sans-serif;color:var(--debe)}
-.soonl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.soonl span{background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}
-.soonl b{color:var(--ink);font-weight:600}
+.cc .go3{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font:700 14px "Libre Franklin",sans-serif;color:var(--debe)}
+.cc.soon{cursor:default;background:var(--paper);border-style:dashed}.cc.soon .ic{background:var(--beige);color:var(--mute)}.cc.soon .go3{color:var(--mute)}
+@media(min-width:1000px){.lh small{display:none}}
 .stats{max-width:900px;margin:0 auto;padding:28px max(5vw,16px) 8px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
 .stat svg{width:28px;height:28px;color:var(--debe)}
@@ -1053,12 +1053,11 @@ function cover(on){
   $('cover').hidden=!on;document.querySelector('.top').hidden=on;document.querySelector('.wrap').hidden=on;
   if(!on)return;
   const svg=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(window.ICO||{})[id]||''}</svg>`;
-  const ready=CUR.map((c,i)=>[c,i]).filter(([c])=>c.M.length),soon=CUR.filter(c=>!c.M.length);
-  $('lib').innerHTML=`<h2 class="lh">Cursos disponibles</h2><div class="lg">`+ready.map(([c,i])=>{
+  $('lib').innerHTML=`<h2 class="lh">Cursos<small>Desliza para ver más →</small></h2><div class="lg">`+CUR.map((c,i)=>{
+    if(!c.M.length)return `<div class="cc soon"><span class="ic">${svg(c.id)}</span><span class="k">Próximamente</span><h3>${c.t}</h3><span class="cm">${c.d}</span><span class="go3">En preparación</span></div>`;
     const s=c===CC?st:loadSt(c.key),n=c.M.filter((_,j)=>(s.done[j]||0)>=.7).length,pc=Math.round(n/c.M.length*100),b=began(s);
     const go=b?(s.view==='taller'&&(c.EJ||[]).length?'Continuar en el Taller':'Continuar en el nivel '+(s.cur+1)):'Empezar';
-    return `<button class="cc" data-c="${i}"><span class="ic">${svg(c.id)}</span><span class="k">${c.k}</span><h3>${c.t}</h3><span class="cm">${c.M.length} niveles${(c.EJ||[]).length?' · '+c.EJ.length+' ejercicios':''}</span><span class="cm" style="grid-column:1/-1;margin-top:6px"><span class="bar2"><i style="width:${pc}%"></i></span>${b?pc+' %':'Sin empezar'}</span><span class="go3">${go}<span aria-hidden="true">→</span></span></button>`}).join('')+`</div>`+
-    (soon.length?`<h2 class="lh" style="margin-top:22px">Próximamente</h2><div class="soonl">${soon.map(c=>`<span><b>${c.t}</b> · ${c.d}</span>`).join('')}</div>`:'');
+    return `<button class="cc" data-c="${i}"><span class="ic">${svg(c.id)}</span><span class="k">${c.k}</span><h3>${c.t}</h3><span class="cm">${c.M.length} niveles${(c.EJ||[]).length?' · '+c.EJ.length+' ejercicios':''}</span><span class="cm" style="margin:6px 0 4px"><span class="bar2"><i style="width:${pc}%"></i></span>${b?pc+' %':'Sin empezar'}</span><span class="go3">${go}<span aria-hidden="true">→</span></span></button>`}).join('')+`</div>`;
   scrollTo(0,0);
 }
 function enter(i){if(CC)save();useCourse(CUR[i]);st.started=true;try{localStorage.setItem(LAST,CUR[i].id)}catch(e){}draw();cover(false);scrollTo(0,0)}
