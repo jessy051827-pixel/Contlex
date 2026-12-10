@@ -149,6 +149,14 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
 .go{margin-top:30px;background:#fff;color:#3d2466;border:0;border-radius:10px;padding:15px 34px;font:700 18px "Libre Franklin",sans-serif;min-height:52px}
 .go:hover{background:#f4ede1}
 .cover .alt{display:block;margin:14px auto 0;background:none;border:0;color:#cbb8e6;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.lib{max-width:1100px;margin:0 auto;padding:28px max(5vw,16px) 12px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cc{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--debe);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.cc.base{border-top-color:var(--band)}.cc.soon{border-top-color:var(--line);background:var(--paper)}
+.cc .k{color:var(--haber);font-size:13px;font-weight:600}.cc h3{font-size:20px;color:var(--ink)}.cc p{margin:0;color:var(--mute);font-size:15px}
+.cc .cm{font-size:14px}.bar2{height:7px;background:var(--beige);border-radius:4px;overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:var(--debe)}
+.go2{margin-top:auto;background:var(--band);color:#fff;border:0;border-radius:9px;padding:11px 14px;font:700 15px "Libre Franklin",sans-serif;min-height:46px}
+.go2.o{background:none;color:var(--debe);border:1.5px solid var(--debe)}.go2:hover{filter:brightness(1.12)}
+.cc .bt{margin-top:auto;padding-top:10px}
 .stats{max-width:900px;margin:0 auto;padding:28px max(5vw,16px) 8px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
 .stat svg{width:28px;height:28px;color:var(--debe)}
@@ -161,26 +169,20 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
 <body>
 <section id="cover" hidden>
   <div class="cover">
-    <div class="k">Contabilidad paso a paso · Ecuador</div>
+    <div class="k">Aprende contabilidad en Ecuador</div>
     <h1>Contlex</h1>
-    <p>Aprende contabilidad desde cero, nivel por nivel, con las normas del SRI.</p>
-    <button class="go" id="goBtn">Empezar →</button>
-    <button class="alt" id="restBtn" hidden>Ver todos los niveles</button>
+    <p>Elige tu curso. Cada uno guarda tu avance.</p>
   </div>
-  <div class="stats">
-    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg><b id="sN">10 niveles</b><span>de lo básico a auditoría</span></div>
-    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM9 8h6M9 12h6"/></svg><b id="sE">39 ejercicios</b><span>de asientos con corrección</span></div>
-    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1M12 11h1M15 11h1M8 15h1M12 15h1M15 15h1"/></svg><b>Cifras 2026</b><span>IVA, renta e IESS</span></div>
-  </div>
+  <div class="lib" id="lib"></div>
 </section>
 <header class="top"><div class="in">
-  <div><button class="home" id="homeBtn">← Inicio</button><h1>Contabilidad paso a paso</h1><p>Diez niveles, de cero a trabajar con personas naturales y empresas, bajo la normativa tributaria y laboral del Ecuador. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.</p></div>
+  <div><button class="home" id="homeBtn">← Mis cursos</button><h1>Contabilidad paso a paso</h1><p>Diez niveles, de cero a trabajar con personas naturales y empresas, bajo la normativa tributaria y laboral del Ecuador. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.</p></div>
   <div class="meter" aria-live="polite"><b id="pct">0 %</b> <span id="cnt">0 de 10 niveles aprobados</span><div class="bar"><i id="barI" style="width:0"></i></div></div>
 </div></header>
 <main class="wrap">
   <nav class="ledger" aria-label="Niveles del curso">
     <div id="rows"></div>
-    <div class="gh">Práctica</div>
+    <div class="gh" id="twh">Práctica</div>
     <button class="row tw" id="twb"></button>
     <label class="lf"><input type="checkbox" id="free"> Modo libre: abrir todos los niveles</label>
   </nav>
@@ -707,15 +709,202 @@ window.EJ=[
 
 </script>
 <script>
+/* Curso práctico: Asistente contable (Ecuador, cifras 2026) */
+window.C_contable={id:'contable',k:'Curso práctico',t:'Asistente contable',key:'contlex-contable',
+d:'El trabajo diario de una oficina contable: compras, ventas, bancos y cierre.',
+p:'Cinco niveles prácticos para trabajar como asistente contable en Ecuador: del plan de cuentas al cierre del año, con un caso práctico final. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.',
+G:[['Registro del día a día',0,2],['Herramientas y cierre',3,4]],
+M:[
+/* ---------- Nivel 1 ---------- */
+{t:'El trabajo del asistente y el plan de cuentas',L:[
+{t:'Qué hace un asistente contable',S:[
+`<h3>Tu papel en la oficina</h3><p>El asistente contable es la persona que mantiene la contabilidad <b>al día</b>. El contador revisa y firma; tú preparas la información para que todo cuadre.</p><ul><li>Recibir, revisar y archivar los comprobantes (facturas, retenciones, notas de crédito).</li><li>Registrar compras, ventas, cobros y pagos en el sistema.</li><li>Conciliar los bancos cada mes.</li><li>Preparar la información para las declaraciones y anexos del SRI.</li><li>Apoyar en el cierre mensual y anual.</li></ul>${C('Ejemplo','Una clienta te envía el lunes una foto de 20 facturas. Tu trabajo es revisar que sean válidas, registrarlas y guardarlas ordenadas por mes.')}`,
+`<h3>Un mes de trabajo</h3>${T(['Cuándo','Qué se hace'],[['Días 1 al 5','Recoger los comprobantes del mes anterior y descargar los recibidos del SRI en línea.'],['Días 5 al 10','Registrar compras, ventas, cobros y pagos. Pedir los documentos que falten.'],['Días 10 al 28','Declarar IVA, retenciones y anexos según el noveno dígito del RUC de cada cliente.'],['Fin de mes','Conciliar bancos, revisar saldos y archivar.']],true)}<p class="note">El vencimiento depende del <b>noveno dígito del RUC</b>: 1 vence el 10, 2 el 12, 3 el 14, 4 el 16, 5 el 18, 6 el 20, 7 el 22, 8 el 24, 9 el 26 y 0 el 28 del mes siguiente.</p>`,
+{q:'Un cliente tiene RUC 1712345648001. Su noveno dígito es 4. ¿Hasta qué día del mes siguiente declara su IVA mensual?',o:['Hasta el 10','Hasta el 14','Hasta el 16','Hasta el 28'],a:2,e:'Noveno dígito 4: vence el día 16. La regla suma dos días por cada dígito, empezando en el 10.'}]},
+{t:'Cómo se arma un plan de cuentas',S:[
+`<h3>El plan de cuentas es el índice de la contabilidad</h3><p>Es la lista ordenada de todas las cuentas que usa una empresa, cada una con su código. Así todos registran igual.</p>${T(['Código','Grupo','Ejemplos'],[['1','Activo','Caja, Bancos, Cuentas por cobrar, Inventario, Vehículos'],['2','Pasivo','Cuentas por pagar proveedores, IVA por pagar, IESS por pagar'],['3','Patrimonio','Capital social, Reserva legal, Utilidad del ejercicio'],['4','Ingresos','Ventas, Ingresos por servicios, Ingresos financieros'],['5','Costos y gastos','Costo de ventas, Gasto sueldos, Gasto arriendo']],true)}`,
+`<h3>Los niveles del código</h3><p>Cada nivel agrega detalle, como las carpetas dentro de un archivador:</p>${T(['Código','Cuenta','Nivel'],[['1','Activo','Grupo'],['1.01','Activo corriente','Subgrupo'],['1.01.01','Efectivo y equivalentes','Cuenta'],['1.01.01.01','Caja general','Subcuenta (aquí se registra)'],['1.01.01.02','Bancos – cuenta corriente','Subcuenta (aquí se registra)']],true)}<p>Los asientos se hacen solo en el <b>último nivel</b>. Los niveles de arriba suman automáticamente.</p>`,
+`<h3>Reglas para usarlo bien</h3><ul><li>Una cuenta para cada concepto. No crees «Bancos 2» si ya existe la cuenta del banco.</li><li>Nombres claros: «Gasto arriendo oficina», no «Varios».</li><li>Antes de crear una cuenta nueva, pregunta al contador.</li><li>Las compañías presentan sus estados a la <b>Superintendencia de Compañías</b> con su catálogo bajo NIIF; conviene que el plan se parezca a ese catálogo.</li></ul>${C('Consejo','La cuenta «Varios» o «Otros gastos» es un cajón de sastre. Si crece mucho, nadie sabe en qué se gastó. Úsala lo menos posible.')}`,
+{q:'¿En qué grupo va la cuenta «Cuentas por pagar proveedores»?',o:['1 Activo','2 Pasivo','3 Patrimonio','5 Costos y gastos'],a:1,e:'Es una deuda con terceros, por eso es pasivo (grupo 2).'}]},
+{t:'La naturaleza de las cuentas',S:[
+`<h3>Dónde aumenta y dónde disminuye cada cuenta</h3>${T(['Grupo','Aumenta en','Disminuye en','Saldo normal'],[['Activo','Debe','Haber','Deudor'],['Pasivo','Haber','Debe','Acreedor'],['Patrimonio','Haber','Debe','Acreedor'],['Ingresos','Haber','Debe','Acreedor'],['Costos y gastos','Debe','Haber','Deudor']],true)}<p class="note">Excepción: la <b>depreciación acumulada</b> y la <b>provisión de cuentas incobrables</b> están en el activo, pero tienen saldo acreedor porque restan valor a otro activo.</p>`,
+`<h3>Ejemplo: abrir la contabilidad</h3><p>Una empresa empieza con USD 5.000 en el banco y muebles por USD 1.500 que aportan los socios.</p>${J([['Bancos',5000,''],['Muebles y enseres',1500,''],['Capital social','',6500]])}<p>Los activos aumentan al Debe; el capital (patrimonio) aumenta al Haber.</p>`,
+{q:'Pagas por transferencia el arriendo de la oficina. ¿Qué cuenta va al Debe?',o:['Bancos','Gasto arriendo','Capital social','Cuentas por pagar proveedores'],a:1,e:'El gasto aumenta al Debe. Bancos disminuye, por eso va al Haber.'}]}
+],Q:[
+{q:'¿Quién firma y responde por los estados financieros?',o:['El asistente contable','El contador','El cliente del banco','El SRI'],a:1,e:'El asistente prepara la información; el contador la revisa y firma.'},
+{q:'Un RUC con noveno dígito 0 vence el día…',o:['10','20','26','28'],a:3,e:'El dígito 0 es el último de la tabla: vence el 28.'},
+{q:'¿Qué código tienen los ingresos en el plan de cuentas típico?',o:['1','2','4','5'],a:2,e:'1 activo, 2 pasivo, 3 patrimonio, 4 ingresos, 5 costos y gastos.'},
+{q:'¿En qué nivel del plan de cuentas se registran los asientos?',o:['En el grupo','En el subgrupo','En el último nivel (subcuenta)','En cualquier nivel'],a:2,e:'Solo el último nivel recibe movimientos; los demás suman.'},
+{q:'¿Cuál es el saldo normal de un pasivo?',o:['Deudor','Acreedor','Cero','Depende del mes'],a:1,e:'Los pasivos aumentan al Haber y tienen saldo acreedor.'},
+{q:'La depreciación acumulada es…',o:['Un gasto con saldo deudor','Un activo con saldo acreedor que resta valor','Un pasivo','Un ingreso'],a:1,e:'Es una cuenta de valuación del activo: resta valor al bien.'},
+{q:'Los socios aportan USD 3.000 al banco. ¿Qué va al Haber?',o:['Bancos','Capital social','Gasto aporte','Cuentas por cobrar'],a:1,e:'Bancos aumenta al Debe y el capital social aumenta al Haber.'},
+{q:'¿Por qué conviene usar poco la cuenta «Varios»?',o:['Porque el SRI la prohíbe','Porque no se sabe en qué se gastó','Porque no suma','Porque es un pasivo'],a:1,e:'Una cuenta genérica esconde la información; es mejor una cuenta por concepto.'}
+]},
+/* ---------- Nivel 2 ---------- */
+{t:'Registro de compras y ventas',L:[
+{t:'Revisar el comprobante antes de registrar',S:[
+`<h3>Lista de control de una factura recibida</h3><ol><li>Está <b>autorizada por el SRI</b>: tiene clave de acceso y aparece en «Comprobantes electrónicos recibidos».</li><li>Los datos del comprador son los de tu cliente: <b>RUC y razón social correctos</b>.</li><li>La fecha corresponde al mes que vas a registrar.</li><li>El IVA está desglosado y los cálculos cuadran.</li><li>No está emitida a <b>consumidor final</b>.</li></ol>${C('Por qué importa','Una factura con el RUC equivocado no sirve como gasto deducible ni da crédito tributario de IVA. Es mejor pedir que la corrijan a tiempo.')}`,
+{q:'Una empresa recibe una factura de USD 80 emitida a «consumidor final». ¿Qué pasa?',o:['Se registra normal con crédito tributario','No sirve para sustentar el gasto ni el crédito tributario','Se registra como ingreso','Se declara en el formulario de renta del proveedor'],a:1,e:'Las facturas a consumidor final no sustentan costos, gastos ni crédito tributario de IVA.'}]},
+{t:'Registrar una compra',S:[
+`<h3>Compra de mercadería a crédito</h3><p>La empresa compra mercadería por USD 2.000 + IVA 15&nbsp;% (USD 300). Como es <b>agente de retención</b>, retiene el impuesto a la renta al proveedor (en este ejemplo, 2&nbsp;%: USD 40).</p>${J([['Inventario de mercadería',2000,''],['Crédito tributario IVA',300,''],['Retención en la fuente IR por pagar','',40],['Cuentas por pagar proveedores','',2260]])}<p class="note">Los porcentajes de retención de bienes dependen de la tabla vigente del SRI. Confírmalos antes de aplicarlos.</p>`,
+`<h3>El pago al proveedor</h3><p>Cuando se paga, se cancela la deuda:</p>${J([['Cuentas por pagar proveedores',2260,''],['Bancos','',2260]])}<p>La retención de USD 40 no se le paga al proveedor: se paga al SRI el mes siguiente en el formulario de retenciones.</p>`,
+`<h3>Compra de servicios profesionales</h3><p>Un abogado (persona natural) factura USD 1.000 + IVA USD 150. La empresa retiene <b>10&nbsp;% de renta</b> (honorarios) y, si es agente de retención de IVA, el <b>100&nbsp;% del IVA</b>.</p>${J([['Gasto honorarios profesionales',1000,''],['Crédito tributario IVA',150,''],['Retención en la fuente IR por pagar','',100],['Retención IVA por pagar','',150],['Bancos','',900]])}<p>Al abogado se le transfieren 1.150 − 100 − 150 = <b>USD 900</b>.</p>`,
+{q:'En la compra de mercadería, ¿por qué el IVA va al Debe como «Crédito tributario IVA»?',o:['Porque es un gasto','Porque se podrá restar del IVA de las ventas','Porque es un pasivo','Porque lo paga el proveedor'],a:1,e:'El IVA pagado en compras es un derecho: se resta del IVA cobrado en ventas al declarar.'}]},
+{t:'Registrar una venta y su cobro',S:[
+`<h3>Venta a crédito</h3><p>La empresa vende por USD 3.000 + IVA USD 450.</p>${J([['Cuentas por cobrar clientes',3450,''],['Ventas','',3000],['IVA en ventas por pagar','',450]])}<p>Si usa inventario permanente, registra también el costo de lo vendido (por ejemplo USD 1.800):</p>${J([['Costo de ventas',1800,''],['Inventario de mercadería','',1800]])}`,
+`<h3>El cobro con retenciones</h3><p>El cliente es agente de retención: retiene 2&nbsp;% de renta (USD 60) y 30&nbsp;% del IVA (USD 135), y transfiere el resto.</p>${J([['Bancos',3255,''],['Retenciones de IR que nos hicieron',60,''],['Retenciones de IVA que nos hicieron',135,''],['Cuentas por cobrar clientes','',3450]])}${C('Ojo','Pide siempre el comprobante de retención electrónico. Sin él, no puedes usar esas retenciones a tu favor.')}`,
+{q:'El cliente pagó USD 3.255 por una factura de USD 3.450. ¿Qué cubre la diferencia de USD 195?',o:['Un descuento','Las retenciones que nos hizo','Un error del banco','Una multa'],a:1,e:'60 de renta + 135 de IVA = 195. Son retenciones a nuestro favor.'}]},
+{t:'Notas de crédito y liquidaciones de compra',S:[
+`<h3>Nota de crédito por devolución</h3><p>Un cliente devuelve mercadería por USD 200 + IVA USD 30 de una venta a crédito. La empresa emite una <b>nota de crédito</b>:</p>${J([['Devoluciones en ventas',200,''],['IVA en ventas por pagar',30,''],['Cuentas por cobrar clientes','',230]])}<p>La nota de crédito siempre hace referencia a la factura original.</p>`,
+`<h3>Liquidación de compra</h3><p>Cuando compras a alguien <b>sin RUC</b> (por ejemplo, un agricultor) o a un proveedor del exterior, eres tú quien emite el comprobante: la <b>liquidación de compra de bienes y prestación de servicios</b>. Así el gasto queda sustentado.</p>${C('Ejemplo','Una panadería compra 50 quintales de maíz a un pequeño productor sin RUC. Emite una liquidación de compra con los datos de la cédula del vendedor y aplica las retenciones que correspondan.')}`,
+{q:'¿Quién emite la liquidación de compra?',o:['El vendedor sin RUC','El comprador','El SRI','El banco'],a:1,e:'El comprador la emite porque el vendedor no puede emitir factura.'}]}
+],Q:[
+{q:'¿Dónde verificas que una factura recibida está autorizada?',o:['En la página de la Superintendencia','En SRI en línea, comprobantes electrónicos recibidos','En el banco','En el IESS'],a:1,e:'El SRI muestra los comprobantes electrónicos autorizados que te emitieron.'},
+{q:'Compra de mercadería USD 1.000 + IVA. ¿Cuánto va a Crédito tributario IVA?',o:['100','120','150','1.150'],a:2,e:'1.000 × 15 % = 150.'},
+{q:'La retención en la fuente que haces a un proveedor se registra como…',o:['Gasto','Pasivo: Retención en la fuente IR por pagar','Ingreso','Activo: Retenciones que nos hicieron'],a:1,e:'Es dinero que debes entregar al SRI; por eso es un pasivo.'},
+{q:'Honorarios de USD 500 + IVA a una persona natural, con 10 % de renta y 100 % de IVA retenidos. ¿Cuánto se le transfiere?',o:['450','500','525','575'],a:0,e:'575 − 50 (renta) − 75 (IVA) = 450.'},
+{q:'Las retenciones que tu cliente te hizo se registran…',o:['Al Debe, como activo','Al Haber, como pasivo','Como gasto','No se registran'],a:0,e:'Son un derecho a tu favor que restarás de tus impuestos.'},
+{q:'Una devolución de un cliente se registra con…',o:['Una factura nueva','Una nota de crédito','Una liquidación de compra','Un comprobante de retención'],a:1,e:'La nota de crédito anula total o parcialmente la factura original.'},
+{q:'En la nota de crédito por devolución, el IVA en ventas por pagar…',o:['Aumenta','Disminuye (va al Debe)','No cambia','Pasa a gasto'],a:1,e:'Al devolver, el IVA que se debía cobrar disminuye.'},
+{q:'Si la empresa usa inventario permanente, al vender también registra…',o:['Costo de ventas contra Inventario','Gasto sueldos','Capital social','Nada más'],a:0,e:'Se reconoce el costo de lo vendido y sale del inventario.'}
+]},
+/* ---------- Nivel 3 ---------- */
+{t:'Libro diario, mayor y conciliación bancaria',L:[
+{t:'Del diario al mayor',S:[
+`<h3>Mayorizar: pasar cada asiento a su cuenta</h3><p>El diario ordena por fecha. El <b>mayor</b> junta todos los movimientos de una misma cuenta para ver su saldo.</p>${T(['Fecha','Detalle','Debe','Haber','Saldo'],[['01','Saldo inicial','5.000,00','','5.000,00'],['12','Cobro a cliente','3.255,00','','8.255,00'],['15','Pago a proveedor','','2.260,00','5.995,00'],['20','Pago a abogado','','900,00','5.095,00']])}<p>Este es el mayor de <b>Bancos</b>: saldo final USD 5.095.</p>`,
+`<h3>El balance de comprobación</h3><p>Lista todas las cuentas con sus sumas y saldos. La suma de saldos deudores debe ser igual a la de saldos acreedores.</p><p>Si no cuadra, busca:</p><ul><li>Un asiento con un solo lado registrado.</li><li>Un valor puesto en el lado equivocado (la diferencia es el doble del valor).</li><li>Números invertidos, como 450 escrito 540 (la diferencia se puede dividir para 9).</li></ul>`,
+{q:'El balance no cuadra por USD 90. ¿Qué error es probable?',o:['Números invertidos (por ejemplo 450 y 540)','Faltó registrar el capital','El banco cobró comisión','Todo está bien'],a:0,e:'Una diferencia que se divide exacto para 9 suele indicar números invertidos.'}]},
+{t:'La conciliación bancaria paso a paso',S:[
+`<h3>¿Por qué no coinciden el banco y los libros?</h3><p>El estado de cuenta del banco y tu mayor de Bancos casi nunca dicen lo mismo a fin de mes. Las razones son de tiempo o de información:</p>${T(['Partida','Quién no la tiene','Qué se hace'],[['Cheque girado y no cobrado','El banco','Restar del saldo del banco'],['Depósito en tránsito','El banco','Sumar al saldo del banco'],['Comisión o nota de débito','Tus libros','Restar en libros y registrar'],['Intereses o nota de crédito','Tus libros','Sumar en libros y registrar'],['Error de registro','Quien lo cometió','Corregir']],true)}`,
+`<h3>Ejemplo resuelto</h3><p>Saldo del estado de cuenta: USD 8.420. Saldo de libros: USD 7.900. Hay un cheque de USD 650 sin cobrar, un depósito en tránsito de USD 300, una comisión de USD 5 y intereses ganados de USD 175.</p>${T(['Saldo según banco','Valor','Saldo según libros','Valor'],[['Saldo del estado de cuenta','8.420,00','Saldo del mayor','7.900,00'],['(+) Depósito en tránsito','300,00','(−) Comisión bancaria','5,00'],['(−) Cheque no cobrado','650,00','(+) Intereses ganados','175,00'],['<b>Saldo conciliado</b>','<b>8.070,00</b>','<b>Saldo conciliado</b>','<b>8.070,00</b>']],true)}<p>Los dos lados llegan a <b>USD 8.070</b>: la conciliación está correcta.</p>`,
+{q:'Un cheque que giraste el 30 y el proveedor cobró el 3 del mes siguiente, en la conciliación de fin de mes…',o:['Se suma al saldo del banco','Se resta del saldo del banco','Se resta en libros','No se considera'],a:1,e:'El banco aún no lo descontó; para conciliar se resta del saldo del banco.'}]},
+{t:'Los ajustes que nacen de la conciliación',S:[
+`<h3>Lo que el banco sabía y tú no</h3><p>Las partidas del lado de los libros se registran con un asiento:</p>${J([['Gasto comisiones bancarias',5,''],['Bancos','',5]])}${J([['Bancos',175,''],['Ingresos financieros','',175]])}<p>Después de estos asientos, el mayor de Bancos queda en USD 8.070, igual al saldo conciliado.</p>`,
+`<h3>Buenas prácticas</h3><ul><li>Concilia <b>todos los meses</b>, apenas llegue el estado de cuenta.</li><li>Guarda la conciliación firmada junto con el estado de cuenta.</li><li>Revisa cheques con más de tres meses sin cobrar: puede que haya que anularlos.</li><li>Si el banco cobra comisiones con IVA y entrega factura, registra también el crédito tributario.</li></ul>`,
+{q:'En la conciliación aparecen intereses ganados de USD 20 que no estaban en libros. ¿Qué asiento haces?',o:['Bancos al Debe, Ingresos financieros al Haber','Gasto intereses al Debe, Bancos al Haber','No se registra','Capital al Haber'],a:0,e:'El banco te pagó intereses: aumenta Bancos y se reconoce un ingreso.'}]}
+],Q:[
+{q:'¿Qué muestra el libro mayor?',o:['Los asientos por fecha','Todos los movimientos y el saldo de cada cuenta','Solo los impuestos','Los sueldos'],a:1,e:'El mayor agrupa los movimientos por cuenta.'},
+{q:'Un depósito hecho el 31 que el banco registra el 2 del mes siguiente es…',o:['Un cheque no cobrado','Un depósito en tránsito','Una nota de débito','Un error'],a:1,e:'Está en tus libros pero aún no en el banco: depósito en tránsito.'},
+{q:'En la conciliación, el depósito en tránsito…',o:['Se suma al saldo del banco','Se resta del saldo del banco','Se resta en libros','Se registra como gasto'],a:0,e:'El banco aún no lo tiene; se suma a su saldo.'},
+{q:'La comisión bancaria que no estaba registrada se resta…',o:['Del saldo del banco','Del saldo de libros, y se registra','De la cuenta de capital','De las ventas'],a:1,e:'El banco ya la descontó; faltaba en tus libros.'},
+{q:'Saldo del estado de cuenta 1.000; cheque no cobrado 200; depósito en tránsito 50. ¿Saldo del banco conciliado?',o:['750','850','1.150','1.250'],a:1,e:'1.000 + 50 − 200 = 850.'},
+{q:'¿Cada cuánto se concilian los bancos?',o:['Una vez al año','Cada mes','Solo si hay errores','Cuando lo pida el SRI'],a:1,e:'La conciliación mensual permite detectar errores a tiempo.'},
+{q:'Una diferencia en el balance de comprobación que es el doble de un valor suele indicar…',o:['Un valor en el lado equivocado','Números invertidos','Una venta al contado','Un depósito en tránsito'],a:0,e:'Si pones un valor en el Haber en vez del Debe, la diferencia es el doble.'},
+{q:'Asiento por comisión bancaria de USD 5:',o:['Bancos 5 / Gasto comisiones 5','Gasto comisiones bancarias 5 / Bancos 5','Ingresos 5 / Bancos 5','No se registra'],a:1,e:'Es un gasto que disminuye Bancos.'}
+]},
+/* ---------- Nivel 4 ---------- */
+{t:'Herramientas: Excel, sistema contable y comprobantes electrónicos',L:[
+{t:'Excel para el día a día',S:[
+`<h3>Las funciones que más usarás</h3>${T(['Función','Para qué','Ejemplo'],[['SUMA','Totalizar una columna','=SUMA(D2:D50)'],['SUMAR.SI','Sumar compras de un proveedor','=SUMAR.SI(A:A;"0999999999001";D:D)'],['BUSCARX o BUSCARV','Traer el nombre del proveedor con su RUC','=BUSCARX(A2;Proveedores!A:A;Proveedores!B:B)'],['REDONDEAR','Calcular el IVA al centavo','=REDONDEAR(D2*15%;2)'],['Tablas dinámicas','Resumir compras por mes o por cuenta','Insertar → Tabla dinámica']],true)}<p class="note">En Excel en español los argumentos se separan con punto y coma (;).</p>`,
+`<h3>Un auxiliar de compras ordenado</h3><p>Antes de pasar al sistema, muchas oficinas arman un auxiliar con una fila por comprobante:</p>${T(['Fecha','RUC','Proveedor','Base 15 %','IVA','Ret. IR','Ret. IVA','Total'],[['05/01','0999999999001','Proveedor A','2.000,00','300,00','40,00','0,00','2.260,00'],['08/01','0999999998001','Abogado B','1.000,00','150,00','100,00','150,00','900,00']])}${C('Consejo','Usa REDONDEAR en cada cálculo de IVA y retención. Así tus totales cuadran al centavo con el SRI.')}`,
+{q:'Necesitas el total comprado a un solo proveedor en todo el mes. ¿Qué función usas?',o:['SUMA','SUMAR.SI','REDONDEAR','BUSCARX'],a:1,e:'SUMAR.SI suma solo las filas que cumplen la condición, por ejemplo un RUC.'}]},
+{t:'Comprobantes electrónicos',S:[
+`<h3>Cómo funciona un comprobante electrónico</h3><ul><li>Es un archivo <b>XML</b> firmado electrónicamente por el emisor.</li><li>El SRI lo <b>autoriza</b> y le asigna una <b>clave de acceso de 49 dígitos</b>.</li><li>El <b>RIDE</b> es solo su representación impresa (el PDF).</li><li>Lo que vale legalmente es el XML autorizado.</li></ul>`,
+`<h3>Descargar los recibidos del SRI</h3><ol><li>Entra a <b>SRI en línea</b> con el RUC y la clave del cliente.</li><li>Ve a <b>Facturación electrónica → Comprobantes electrónicos recibidos</b>.</li><li>Filtra por mes y tipo (facturas, retenciones, notas de crédito).</li><li>Descarga el listado o los XML y compáralos con lo registrado.</li></ol>${C('Cuidado con las claves','Las claves de tus clientes son información confidencial. Nunca las anotes en papeles sueltos ni las compartas por mensajes.')}`,
+{q:'¿Qué documento tiene validez legal en la facturación electrónica?',o:['El RIDE en PDF','El XML autorizado por el SRI','Una foto de la factura','El correo del proveedor'],a:1,e:'El XML autorizado es el comprobante. El RIDE solo lo representa.'}]},
+{t:'El sistema contable y el ATS',S:[
+`<h3>Los módulos de un sistema contable</h3>${T(['Módulo','Qué hace'],[['Compras','Registra facturas recibidas y genera las retenciones'],['Ventas','Emite facturas y lleva las cuentas por cobrar'],['Inventarios','Controla entradas, salidas y costo'],['Bancos','Registra cobros, pagos y conciliaciones'],['Contabilidad','Genera diario, mayor y estados financieros']],true)}<p>Cada módulo se <b>parametriza</b>: se le dice a qué cuenta contable va cada tipo de operación. Así el asiento se hace solo.</p>`,
+`<h3>El Anexo Transaccional Simplificado (ATS)</h3><p>Es un reporte mensual para el SRI con el detalle de compras, ventas y retenciones. Se genera desde el sistema o desde el programa del SRI y se presenta el mes siguiente según el noveno dígito.</p>${C('Ejemplo','Si registraste mal el RUC de un proveedor, el ATS saldrá con error. Por eso la revisión del comprobante del nivel 2 es tan importante.')}`,
+`<h3>Archivo y respaldo</h3><ul><li>Guarda los comprobantes y registros contables <b>al menos 7 años</b>.</li><li>Ordena por cliente, año y mes: «Cliente / 2026 / 01-enero».</li><li>Haz copias de respaldo del sistema cada semana, en otro lugar o en la nube.</li></ul>`,
+{q:'¿Qué significa parametrizar un módulo del sistema?',o:['Borrar los datos','Indicar a qué cuenta contable va cada tipo de operación','Imprimir reportes','Pagar la licencia'],a:1,e:'La parametrización hace que el sistema genere el asiento correcto automáticamente.'}]}
+],Q:[
+{q:'¿Qué separador usan los argumentos de Excel en español?',o:['Coma (,)','Punto y coma (;)','Dos puntos (:)','Barra (/)'],a:1,e:'En la configuración en español se usa punto y coma.'},
+{q:'Para calcular el IVA al centavo conviene usar…',o:['SUMA','REDONDEAR','BUSCARV','CONTAR'],a:1,e:'REDONDEAR(valor;2) evita diferencias de centavos.'},
+{q:'La clave de acceso de un comprobante electrónico tiene…',o:['13 dígitos','17 dígitos','49 dígitos','10 dígitos'],a:2,e:'La clave de acceso tiene 49 dígitos.'},
+{q:'¿Dónde descargas las facturas que recibió tu cliente?',o:['En el IESS','En SRI en línea, comprobantes electrónicos recibidos','En la Superintendencia de Compañías','En el banco'],a:1,e:'El SRI lista todos los comprobantes electrónicos emitidos a ese RUC.'},
+{q:'¿Qué es el RIDE?',o:['La representación impresa del comprobante electrónico','Un impuesto','Un anexo mensual','Un tipo de retención'],a:0,e:'RIDE es el PDF que acompaña al XML.'},
+{q:'El ATS contiene…',o:['Solo los sueldos','El detalle de compras, ventas y retenciones del mes','Los estados financieros anuales','Las claves del cliente'],a:1,e:'Es un anexo mensual con el detalle transaccional.'},
+{q:'¿Cuánto tiempo, como mínimo, se guardan los comprobantes y registros?',o:['1 año','3 años','7 años','Hasta declarar'],a:2,e:'Se conservan al menos 7 años.'},
+{q:'¿Qué haces con las claves del SRI de tus clientes?',o:['Las anotas en un papel en el escritorio','Las guardas de forma confidencial y segura','Las envías por chat','Las publicas en el grupo de trabajo'],a:1,e:'Son información confidencial del cliente.'}
+]},
+/* ---------- Nivel 5 ---------- */
+{t:'Estados financieros, cierre y caso práctico',L:[
+{t:'Ajustes de cierre',S:[
+`<h3>La depreciación</h3><p>Los activos fijos pierden valor con el uso. Los porcentajes máximos que acepta el reglamento de la Ley de Régimen Tributario Interno son:</p>${T(['Activo','% anual máximo'],[['Inmuebles (excepto terrenos)','5 %'],['Instalaciones, maquinaria, equipos y muebles','10 %'],['Vehículos y equipo de transporte','20 %'],['Equipos de cómputo y software','33 %']],true)}<p>Ejemplo: una computadora de USD 1.200 se deprecia 33&nbsp;% al año = USD 396.</p>${J([['Gasto depreciación equipo de cómputo',396,''],['Depreciación acumulada equipo de cómputo','',396]])}`,
+`<h3>La provisión de cuentas incobrables</h3><p>Para efectos tributarios se acepta hasta el <b>1&nbsp;% anual</b> de los créditos comerciales concedidos en el año y pendientes de cobro, sin que la provisión acumulada pase del 10&nbsp;% de la cartera.</p><p>Ejemplo: créditos del año pendientes USD 20.000 → provisión USD 200.</p>${J([['Gasto provisión cuentas incobrables',200,''],['Provisión cuentas incobrables','',200]])}`,
+{q:'Un vehículo de USD 30.000. ¿Cuál es la depreciación anual máxima?',o:['1.500','3.000','6.000','9.900'],a:2,e:'Vehículos: 20 % anual. 30.000 × 20 % = 6.000.'}]},
+{t:'Los estados financieros',S:[
+`<h3>El juego completo</h3><ol><li><b>Estado de situación financiera</b>: lo que la empresa tiene y debe a una fecha.</li><li><b>Estado de resultados integral</b>: ingresos menos costos y gastos del período.</li><li><b>Estado de cambios en el patrimonio</b>.</li><li><b>Estado de flujos de efectivo</b>.</li><li><b>Notas</b> explicativas.</li></ol><p class="note">Las compañías los presentan a la Superintendencia de Compañías hasta el <b>30 de abril</b> del año siguiente.</p>`,
+`<h3>Del resultado contable al impuesto</h3><p>En una sociedad, a la utilidad contable se le resta el <b>15&nbsp;% de participación de trabajadores</b>. Sobre lo que queda (más o menos los ajustes de la conciliación tributaria) se calcula el <b>impuesto a la renta, tarifa general 25&nbsp;%</b>.</p>${T(['Paso','Valor'],[['Utilidad contable','40.000,00'],['(−) 15 % participación trabajadores','6.000,00'],['Base (sin otras partidas)','34.000,00'],['Impuesto a la renta 25 %','8.500,00']])}<p class="note">La declaración de renta de sociedades (formulario 101) vence en abril según el noveno dígito del RUC.</p>`,
+{q:'¿Qué estado financiero muestra lo que la empresa tiene y debe a una fecha?',o:['Estado de resultados','Estado de situación financiera','Flujo de efectivo','Notas'],a:1,e:'El estado de situación financiera es la foto de activos, pasivos y patrimonio.'}]},
+{t:'Caso práctico: el primer mes de Comercial Ana S.A.S.',S:[
+`<h3>Los datos de enero</h3><p>Comercial Ana S.A.S. (empresa de ejemplo) vende artículos de oficina. En enero:</p><ol><li>Los socios aportan USD 10.000 al banco.</li><li>Compra mercadería por USD 4.000 + IVA a crédito; retiene 2&nbsp;% de renta (porcentaje de ejemplo).</li><li>Vende por USD 6.000 + IVA a crédito. La mercadería vendida costó USD 3.000.</li><li>Cobra la venta: el cliente le retiene 2&nbsp;% de renta.</li><li>Paga la luz: USD 120 (tarifa 0&nbsp;%).</li><li>Paga al proveedor.</li><li>El banco cobra USD 5 de comisión.</li></ol><p>Intenta hacer los asientos en un papel antes de pasar al siguiente paso.</p>`,
+`<h3>Los asientos (1 a 4)</h3>${J([['Bancos',10000,''],['Capital social','',10000]])}${J([['Inventario de mercadería',4000,''],['Crédito tributario IVA',600,''],['Retención en la fuente IR por pagar','',80],['Cuentas por pagar proveedores','',4520]])}${J([['Cuentas por cobrar clientes',6900,''],['Ventas','',6000],['IVA en ventas por pagar','',900]])}${J([['Costo de ventas',3000,''],['Inventario de mercadería','',3000]])}${J([['Bancos',6780,''],['Retenciones de IR que nos hicieron',120,''],['Cuentas por cobrar clientes','',6900]])}`,
+`<h3>Los asientos (5 a 7) y el mayor de Bancos</h3>${J([['Gasto servicios básicos',120,''],['Bancos','',120]])}${J([['Cuentas por pagar proveedores',4520,''],['Bancos','',4520]])}${J([['Gasto comisiones bancarias',5,''],['Bancos','',5]])}${T(['Movimiento','Debe','Haber','Saldo'],[['Aporte de socios','10.000,00','','10.000,00'],['Cobro al cliente','6.780,00','','16.780,00'],['Pago de luz','','120,00','16.660,00'],['Pago al proveedor','','4.520,00','12.140,00'],['Comisión bancaria','','5,00','12.135,00']])}`,
+{q:'¿Cuál es el saldo de Bancos al 31 de enero?',o:['12.135','12.140','16.780','10.000'],a:0,e:'10.000 + 6.780 − 120 − 4.520 − 5 = 12.135.'},
+`<h3>Estado de resultados de enero</h3>${T(['Cuenta','Valor'],[['Ventas','6.000,00'],['(−) Costo de ventas','3.000,00'],['<b>Utilidad bruta</b>','<b>3.000,00</b>'],['(−) Gasto servicios básicos','120,00'],['(−) Gasto comisiones bancarias','5,00'],['<b>Utilidad del período</b>','<b>2.875,00</b>']])}`,
+`<h3>Estado de situación al 31 de enero</h3>${T(['Activo','Valor','Pasivo y patrimonio','Valor'],[['Bancos','12.135,00','Retención en la fuente IR por pagar','80,00'],['Inventario de mercadería','1.000,00','IVA en ventas por pagar','900,00'],['Crédito tributario IVA','600,00','Capital social','10.000,00'],['Retenciones de IR que nos hicieron','120,00','Utilidad del período','2.875,00'],['<b>Total activo</b>','<b>13.855,00</b>','<b>Total pasivo y patrimonio</b>','<b>13.855,00</b>']],true)}<p>Activo = pasivo + patrimonio: <b>13.855 = 980 + 12.875</b>. ¡Cuadra!</p>`,
+{q:'En febrero, ¿cuánto IVA de enero debe pagar Comercial Ana S.A.S.?',o:['900','600','300','120'],a:2,e:'IVA en ventas 900 − crédito tributario 600 = 300. Las retenciones de renta (120) no se restan del IVA: se usan en el impuesto a la renta anual.'},
+`<h3>Lo que aprendiste en este caso</h3><ul><li>Cada operación tiene su comprobante y su asiento.</li><li>El mayor de Bancos debe coincidir con la conciliación.</li><li>El IVA a pagar sale de restar el crédito tributario del IVA en ventas.</li><li>Las retenciones que te hicieron de renta se guardan para el impuesto a la renta del año.</li><li>Si activo = pasivo + patrimonio, tus registros están en orden.</li></ul>${C('Siguiente paso','Practica los asientos de este curso en el Taller de asientos.')}`]}
+],Q:[
+{q:'Porcentaje máximo anual de depreciación para equipos de cómputo:',o:['10 %','20 %','33 %','5 %'],a:2,e:'Equipos de cómputo y software: 33 % anual.'},
+{q:'Porcentaje máximo anual para muebles y enseres:',o:['5 %','10 %','20 %','33 %'],a:1,e:'Muebles, maquinaria e instalaciones: 10 %.'},
+{q:'Provisión de incobrables aceptada por año:',o:['1 % de los créditos comerciales del año pendientes','10 % de las ventas','5 % del capital','No se acepta'],a:0,e:'1 % anual, con tope acumulado del 10 % de la cartera.'},
+{q:'¿Hasta cuándo presentan las compañías sus estados financieros a la Superintendencia?',o:['31 de enero','30 de abril','30 de junio','31 de diciembre'],a:1,e:'Hasta el 30 de abril del año siguiente.'},
+{q:'Utilidad contable 20.000, sin otras partidas. ¿Participación de trabajadores?',o:['2.000','3.000','5.000','4.250'],a:1,e:'15 % de 20.000 = 3.000.'},
+{q:'Con la utilidad anterior, ¿impuesto a la renta al 25 %?',o:['5.000','4.250','3.000','2.550'],a:1,e:'(20.000 − 3.000) × 25 % = 4.250.'},
+{q:'En el caso de Comercial Ana, ¿por qué el inventario final es 1.000?',o:['Compró 4.000 y vendió mercadería que costó 3.000','Es un error','Porque pagó la luz','Por la comisión bancaria'],a:0,e:'4.000 − 3.000 = 1.000 de mercadería que queda en bodega.'},
+{q:'Si el estado de situación no cuadra, lo primero es…',o:['Cambiar el capital','Revisar el balance de comprobación y los asientos','Ignorarlo','Declarar igual'],a:1,e:'El balance de comprobación ayuda a encontrar el asiento con error.'}
+]}
+],
+EJ:[
+{tm:'Compras',t:'Suministros al contado',e:'La empresa compra suministros de oficina por USD 200 + IVA y paga por transferencia. En este ejercicio no hay retenciones.',
+ s:[['Gasto suministros de oficina',200,''],['Crédito tributario IVA',30,''],['Bancos','',230]],d:['Inventario de mercadería','IVA en ventas por pagar','Cuentas por pagar proveedores'],x:'IVA: 200 × 15 % = 30. Sale del banco el total, 230.'},
+{tm:'Compras',t:'Mercadería a crédito con retención',e:'Compra mercadería por USD 1.500 + IVA a crédito. Retiene 2 % de renta al proveedor (porcentaje de ejemplo).',
+ s:[['Inventario de mercadería',1500,''],['Crédito tributario IVA',225,''],['Retención en la fuente IR por pagar','',30],['Cuentas por pagar proveedores','',1695]],d:['Bancos','Retenciones de IR que nos hicieron','Costo de ventas'],x:'Retención: 1.500 × 2 % = 30. Al proveedor se le debe 1.725 − 30 = 1.695.'},
+{tm:'Compras',t:'Pago al proveedor',e:'Se paga por transferencia la deuda de USD 1.695 con el proveedor de mercadería.',
+ s:[['Cuentas por pagar proveedores',1695,''],['Bancos','',1695]],d:['Inventario de mercadería','Gasto comisiones bancarias','Caja general'],x:'Se cancela el pasivo y disminuye Bancos.'},
+{tm:'Compras',t:'Honorarios del contador externo',e:'Un contador externo (persona natural) factura USD 800 + IVA. La empresa retiene 10 % de renta y 100 % del IVA, y transfiere el saldo.',
+ s:[['Gasto honorarios profesionales',800,''],['Crédito tributario IVA',120,''],['Retención en la fuente IR por pagar','',80],['Retención IVA por pagar','',120],['Bancos','',720]],d:['Retenciones de IVA que nos hicieron','Sueldos por pagar','IVA en ventas por pagar'],x:'Total 920 − 80 − 120 = 720 transferidos.'},
+{tm:'Compras',t:'Devolución a un proveedor',e:'La empresa devuelve mercadería comprada a crédito por USD 300 + IVA y recibe una nota de crédito del proveedor.',
+ s:[['Cuentas por pagar proveedores',345,''],['Inventario de mercadería','',300],['Crédito tributario IVA','',45]],d:['Devoluciones en ventas','Bancos','Costo de ventas'],x:'La deuda baja 345; sale la mercadería y se reversa el IVA de esa compra.'},
+{tm:'Ventas',t:'Venta al contado',e:'Vende por USD 1.000 + IVA y el cliente paga por transferencia. No hay retenciones.',
+ s:[['Bancos',1150,''],['Ventas','',1000],['IVA en ventas por pagar','',150]],d:['Crédito tributario IVA','Cuentas por cobrar clientes','Ingresos financieros'],x:'El IVA cobrado es un pasivo con el SRI.'},
+{tm:'Ventas',t:'Venta a crédito',e:'Vende mercadería por USD 2.400 + IVA a crédito a 30 días.',
+ s:[['Cuentas por cobrar clientes',2760,''],['Ventas','',2400],['IVA en ventas por pagar','',360]],d:['Bancos','Crédito tributario IVA','Inventario de mercadería'],x:'IVA: 2.400 × 15 % = 360.'},
+{tm:'Ventas',t:'Cobro con retenciones',e:'Se cobra la venta anterior (USD 2.760). El cliente retiene 2 % de renta y 30 % del IVA.',
+ s:[['Bancos',2604,''],['Retenciones de IR que nos hicieron',48,''],['Retenciones de IVA que nos hicieron',108,''],['Cuentas por cobrar clientes','',2760]],d:['Retención en la fuente IR por pagar','Retención IVA por pagar','Ventas'],x:'Renta: 2.400 × 2 % = 48. IVA: 360 × 30 % = 108. Cobrado: 2.760 − 156 = 2.604.'},
+{tm:'Ventas',t:'Costo de la venta',e:'La mercadería vendida a crédito había costado USD 1.400. La empresa usa inventario permanente.',
+ s:[['Costo de ventas',1400,''],['Inventario de mercadería','',1400]],d:['Ventas','Cuentas por cobrar clientes','Gasto suministros de oficina'],x:'Se reconoce el costo y sale del inventario.'},
+{tm:'Ventas',t:'Descuento con nota de crédito',e:'Se concede a un cliente un descuento de USD 100 + IVA sobre una venta a crédito y se emite nota de crédito.',
+ s:[['Descuento en ventas',100,''],['IVA en ventas por pagar',15,''],['Cuentas por cobrar clientes','',115]],d:['Crédito tributario IVA','Bancos','Ventas'],x:'Baja lo que el cliente debe y el IVA de esa venta.'},
+{tm:'Bancos',t:'Comisión bancaria',e:'En la conciliación aparece una comisión bancaria de USD 3,50 que no estaba registrada.',
+ s:[['Gasto comisiones bancarias',3.5,''],['Bancos','',3.5]],d:['Ingresos financieros','Caja general','Cuentas por pagar proveedores'],x:'El banco ya la descontó; se registra el gasto.'},
+{tm:'Bancos',t:'Intereses ganados',e:'El estado de cuenta muestra intereses ganados por USD 42 que no estaban en libros.',
+ s:[['Bancos',42,''],['Ingresos financieros','',42]],d:['Gasto intereses bancarios','Capital social','Ventas'],x:'Aumenta Bancos y se reconoce un ingreso financiero.'},
+{tm:'Bancos',t:'Cheque anulado',e:'Se había registrado el pago a un proveedor con un cheque de USD 500, pero el cheque se anuló y no se entregó.',
+ s:[['Bancos',500,''],['Cuentas por pagar proveedores','',500]],d:['Gasto comisiones bancarias','Ingresos financieros','Inventario de mercadería'],x:'Se reversa el pago: vuelve el dinero a Bancos y la deuda sigue vigente.'},
+{tm:'Cierre',t:'Depreciación mensual de un vehículo',e:'Un vehículo costó USD 24.000 y se deprecia al 20 % anual. Registra la depreciación de un mes.',
+ s:[['Gasto depreciación vehículos',400,''],['Depreciación acumulada vehículos','',400]],d:['Vehículos','Bancos','Gasto depreciación equipo de cómputo'],x:'24.000 × 20 % = 4.800 al año; ÷ 12 = 400 al mes.'},
+{tm:'Cierre',t:'Provisión de incobrables',e:'Los créditos comerciales del año pendientes de cobro suman USD 35.000. Registra la provisión del 1 %.',
+ s:[['Gasto provisión cuentas incobrables',350,''],['Provisión cuentas incobrables','',350]],d:['Cuentas por cobrar clientes','Ventas','Bancos'],x:'35.000 × 1 % = 350.'},
+{tm:'Cierre',t:'Liquidación del IVA del mes',e:'Al cierre del mes: IVA en ventas USD 1.350, crédito tributario USD 900 y retenciones de IVA que nos hicieron USD 108. Registra la liquidación.',
+ s:[['IVA en ventas por pagar',1350,''],['Crédito tributario IVA','',900],['Retenciones de IVA que nos hicieron','',108],['IVA por pagar al SRI','',342]],d:['Bancos','Retención IVA por pagar','Gasto impuesto a la renta'],x:'1.350 − 900 − 108 = 342 a pagar al SRI.'}
+]};
+
+</script>
+<script>
+/* Biblioteca: el curso base usa M y EJ ya cargados; los demás se agregan con window.C_<id> */
+window.CURSOS=[
+ {id:'base',k:'Curso base',t:'Contabilidad paso a paso',d:'De cero a trabajar con personas naturales y empresas.',key:'conta-pasos-v2',M:window.M,EJ:window.EJ,
+  G:[['Bases contables',0,4],['Tributario y laboral',5,7],['Herramientas y control',8,9]],
+  p:'Diez niveles, de cero a trabajar con personas naturales y empresas, bajo la normativa tributaria y laboral del Ecuador. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.'},
+ window.C_contable,
+ window.C_tributario||{id:'tributario',k:'Curso práctico',t:'Asistente tributario',d:'SRI en línea, comprobantes, retenciones y declaraciones.',M:[]},
+ window.C_nomina||{id:'nomina',k:'Curso práctico',t:'Asistente de nómina',d:'Rol de pagos, IESS, beneficios sociales y liquidaciones.',M:[]}
+].filter(Boolean);
+</script>
+<script>
 {
-const KEY='conta-pasos-v2';
-let st={done:{},cur:0,les:0,step:0,quiz:null,free:false,pr:null,v:{},view:'curso',ti:0,tf:'',tr:{},tok:{},tfb:null};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s,{quiz:null,pr:null,tfb:null})}catch(e){}
+const CUR=window.CURSOS,LAST='contlex-ultimo';
+const loadSt=k=>{let s={done:{},cur:0,les:0,step:0,quiz:null,free:false,pr:null,v:{},view:'curso',ti:0,tf:'',tr:{},tok:{},tfb:null};try{const o=JSON.parse(localStorage.getItem(k));if(o)s=Object.assign(s,o,{quiz:null,pr:null,tfb:null})}catch(e){}return s};
+let KEY,G,st,CC;
+function useCourse(c){CC=c;KEY=c.key;G=c.G;window.M=c.M;window.EJ=c.EJ||[];st=loadSt(KEY);if(st.cur>=M.length)st.cur=0;if(!EJ.length)st.view='curso';
+  document.querySelector('.top h1').textContent=c.t;document.querySelector('.top p').innerHTML=c.p;$('twb').hidden=$('twh').hidden=!EJ.length}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const pass=i=>(st.done[i]||0)>=0.7;
 const open=i=>st.free||i===0||pass(i-1);
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
-const G=[['Bases contables',0,4],['Tributario y laboral',5,7],['Herramientas y control',8,9]];
 const $=id=>document.getElementById(id);
 const val=(id,d)=>st.v[id]!=null?st.v[id]:d;
 
@@ -725,7 +914,7 @@ function ledger(){
     return `<button class="row${st.view==='curso'&&i===st.cur?' on':''}" data-i="${i}" ${o?'':'disabled'}><span class="n ${nc}">${i+1}</span><span class="t">${m.t}<small>${m.L.length} lecciones · ${m.Q.length} preguntas</small></span><span class="sc ${c}">${txt}</span></button>`};
   $('rows').innerHTML=G.map(([t,a,z])=>`<div class="gh">${t}</div>`+M.slice(a,z+1).map((_,k)=>row(a+k)).join('')).join('');
   const n=M.filter((_,i)=>pass(i)).length;
-  $('pct').textContent=n*10+' %';$('cnt').textContent=n+' de 10 niveles aprobados';$('barI').style.width=n*10+'%';
+  const pc=Math.round(n/M.length*100);$('pct').textContent=pc+' %';$('cnt').textContent=n+' de '+M.length+' niveles aprobados';$('barI').style.width=pc+'%';
   $('free').checked=st.free;
   const tw=$('twb');tw.className='row tw'+(st.view==='taller'?' on':'');
   tw.innerHTML=`<span class="n tw">T</span><span class="t">Taller de asientos<small>${EJ.length} ejercicios del libro diario</small></span><span class="sc ${Object.keys(st.tok).length?'p':'o'}">${Object.keys(st.tok).length} / ${EJ.length}</span>`;
@@ -819,7 +1008,7 @@ function panel(){
       b=`<div class="dots">${Q.map((_,i)=>`<i class="${i<=q.i?'d':''}"></i>`).join('')}</div><div class="step"><span class="tag">Pregunta ${q.i+1} de ${Q.length}</span><h3>${it.q}</h3><div class="opts">${it.o.map((o,i)=>`<button class="opt${ans&&i===it.a?' good':''}${ans&&i===q.sel&&i!==it.a?' bad':''}" data-o="${i}" ${ans?'disabled':''}>${o}</button>`).join('')}</div></div>`;
       if(ans){b+=`<div class="fb">${q.sel===it.a?'<b class="ok">Correcto.</b>':'<b class="no">No es esa.</b>'} ${it.e}</div>`;nv=`<span class="small">Aciertos: ${q.ok} de ${q.i+1}</span><button class="btn" data-a="qn">${q.i===Q.length-1?'Ver resultado':'Siguiente pregunta'}</button>`}
     }else{const sc=q.ok/Q.length,ok=sc>=.7;
-      b=`<div class="step"><div class="big">${q.ok} / ${Q.length}</div><h3 style="margin-top:12px">${ok?(st.cur<M.length-1?'Nivel aprobado. Se abrió el nivel '+(st.cur+2)+'.':'Terminaste el curso completo.'):'Aún no alcanzas el 70 %.'}</h3><p>${ok?'Puedes repasar cuando quieras; se guarda tu mejor puntaje. Practica también en el Taller de asientos.':'Repasa las lecciones y vuelve a intentarlo. La explicación de cada pregunta te dice qué revisar.'}</p></div>`;
+      b=`<div class="step"><div class="big">${q.ok} / ${Q.length}</div><h3 style="margin-top:12px">${ok?(st.cur<M.length-1?'Nivel aprobado. Se abrió el nivel '+(st.cur+2)+'.':'Terminaste el curso completo.'):'Aún no alcanzas el 70 %.'}</h3><p>${ok?'Puedes repasar cuando quieras; se guarda tu mejor puntaje.'+(EJ.length?' Practica también en el Taller de asientos.':''):'Repasa las lecciones y vuelve a intentarlo. La explicación de cada pregunta te dice qué revisar.'}</p></div>`;
       nv=`<button class="btn g" data-a="retry">Repetir evaluación</button>${ok&&st.cur<M.length-1?'<button class="btn r" data-a="nextLvl">Ir al nivel '+(st.cur+2)+'</button>':'<button class="btn" data-a="review">Repasar lecciones</button>'}`}
   }
   h+=`<div class="body">${b}</div>${nv?`<div class="nav">${nv}</div>`:''}`;
@@ -852,21 +1041,22 @@ $('panel').addEventListener('click',e=>{const m=M[st.cur];const t=e.target.close
 });
 addEventListener('keydown',e=>{if(st.view!=='curso'||st.quiz!=null||e.target.matches('input,select'))return;const b=document.querySelector(e.key==='ArrowRight'?'[data-a=next]':e.key==='ArrowLeft'?'[data-a=prev]':null);if(b&&!b.disabled)b.click()});
 window.claude?.hot?.snapshot?.(()=>st);
-if(st.cur>=M.length)st.cur=0;
-draw();
+const began=s=>!!(s.started||Object.keys(s.done).length||s.cur||s.les||s.step);
 function cover(on){
   $('cover').hidden=!on;document.querySelector('.top').hidden=on;document.querySelector('.wrap').hidden=on;
   if(!on)return;
-  $('sN').textContent=M.length+' niveles';$('sE').textContent=(window.EJ||[]).length+' ejercicios';
-  const back=st.started||Object.keys(st.done).length>0||st.cur>0||st.les>0||st.step>0;
-  $('goBtn').textContent=back?(st.view==='taller'?'Continuar en el Taller →':'Continuar en el nivel '+(st.cur+1)+' →'):'Empezar →';
-  $('restBtn').hidden=!back;scrollTo(0,0);
+  $('lib').innerHTML=CUR.map((c,i)=>{
+    if(!c.M.length)return `<div class="cc soon"><span class="k">Próximamente</span><h3>${c.t}</h3><p>${c.d}</p><p class="cm">En preparación: 5 niveles y un caso práctico final.</p></div>`;
+    const s=c===CC?st:loadSt(c.key),n=c.M.filter((_,j)=>(s.done[j]||0)>=.7).length,pc=Math.round(n/c.M.length*100),b=began(s);
+    const go=b?(s.view==='taller'&&(c.EJ||[]).length?'Continuar en el Taller':'Continuar en el nivel '+(s.cur+1)):'Empezar';
+    return `<div class="cc${c.id==='base'?' base':''}"><span class="k">${c.k}</span><h3>${c.t}</h3><p>${c.d}</p><p class="cm">${c.M.length} niveles${(c.EJ||[]).length?' · '+c.EJ.length+' ejercicios':''}</p><div class="bar2"><i style="width:${pc}%"></i></div><p class="cm">${b?pc+' % · '+n+' de '+c.M.length+' niveles aprobados':'Sin empezar'}</p><div class="bt"><button class="go2${b?'':' o'}" data-c="${i}">${go} →</button></div></div>`}).join('');
+  scrollTo(0,0);
 }
-const enter=()=>{st.started=true;save();cover(false);scrollTo(0,0)};
-$('goBtn').addEventListener('click',enter);
-$('restBtn').addEventListener('click',enter);
-$('homeBtn').addEventListener('click',()=>cover(true));
-cover(!(st.started||Object.keys(st.done).length>0||st.cur>0||st.les>0||st.step>0));
+function enter(i){if(CC)save();useCourse(CUR[i]);st.started=true;try{localStorage.setItem(LAST,CUR[i].id)}catch(e){}draw();cover(false);scrollTo(0,0)}
+$('lib').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)enter(+b.dataset.c)});
+$('homeBtn').addEventListener('click',()=>{save();cover(true)});
+let li=0;try{const k=CUR.findIndex(c=>c.id===localStorage.getItem(LAST));if(k>=0)li=k}catch(e){}
+useCourse(CUR[li]);draw();cover(!began(st));
 }
 </script>
 </body>
