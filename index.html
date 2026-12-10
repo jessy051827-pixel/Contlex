@@ -152,8 +152,10 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
 .lib{max-width:1180px;margin:0 auto;padding:24px max(5vw,16px) 8px}
 .lh{font:700 15px "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px}
 .lh small{font:400 13px "Source Sans 3",sans-serif}
-.lg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
-.cc{flex:1 0 230px;max-width:340px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.lg{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:860px){.lg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){.cc{padding:11px}.cc .ic{width:36px;height:36px;margin-bottom:2px}.cc .ic svg{width:20px;height:20px}.cc h3{font-size:15px}.cc .k,.cc .cm{font-size:12px}.cc.soon .cm{display:none}.cc .go3{font-size:12.5px;padding-top:8px}.cover{padding:20px 16px 18px}.cover h1{font-size:40px;margin:2px 0 4px}.cover p{font-size:15px}.lib{padding-top:14px}.lh{margin-bottom:8px}}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
 button.cc:hover{border-color:var(--debe);transform:translateY(-1px)}
 .cc .ic{width:44px;height:44px;border-radius:12px;background:var(--lila);color:var(--debe);display:grid;place-items:center;margin-bottom:6px}
 .cc .ic svg{width:24px;height:24px}
@@ -162,7 +164,6 @@ button.cc:hover{border-color:var(--debe);transform:translateY(-1px)}
 .bar2{flex:1;height:6px;background:var(--beige);border-radius:3px;overflow:hidden;min-width:40px}.bar2 i{display:block;height:100%;background:var(--debe)}
 .cc .go3{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font:700 14px "Libre Franklin",sans-serif;color:var(--debe)}
 .cc.soon{cursor:default;background:var(--paper);border-style:dashed}.cc.soon .ic{background:var(--beige);color:var(--mute)}.cc.soon .go3{color:var(--mute)}
-@media(min-width:1000px){.lh small{display:none}}
 .stats{max-width:900px;margin:0 auto;padding:28px max(5vw,16px) 8px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
 .stat svg{width:28px;height:28px;color:var(--debe)}
@@ -1053,7 +1054,7 @@ function cover(on){
   $('cover').hidden=!on;document.querySelector('.top').hidden=on;document.querySelector('.wrap').hidden=on;
   if(!on)return;
   const svg=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(window.ICO||{})[id]||''}</svg>`;
-  $('lib').innerHTML=`<h2 class="lh">Cursos<small>Desliza para ver más →</small></h2><div class="lg">`+CUR.map((c,i)=>{
+  $('lib').innerHTML=`<h2 class="lh">Cursos</h2><div class="lg">`+CUR.map((c,i)=>{
     if(!c.M.length)return `<div class="cc soon"><span class="ic">${svg(c.id)}</span><span class="k">Próximamente</span><h3>${c.t}</h3><span class="cm">${c.d}</span><span class="go3">En preparación</span></div>`;
     const s=c===CC?st:loadSt(c.key),n=c.M.filter((_,j)=>(s.done[j]||0)>=.7).length,pc=Math.round(n/c.M.length*100),b=began(s);
     const go=b?(s.view==='taller'&&(c.EJ||[]).length?'Continuar en el Taller':'Continuar en el nivel '+(s.cur+1)):'Empezar';
