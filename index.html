@@ -1065,6 +1065,172 @@ EJ:[
 
 </script>
 <script>
+/* Curso práctico: Asistente de nómina (Ecuador, cifras 2026) */
+window.C_nomina={id:'nomina',k:'Curso práctico',t:'Asistente de nómina',key:'contlex-nomina',
+d:'Rol de pagos, IESS, beneficios sociales y liquidaciones.',
+p:'Cinco niveles prácticos para trabajar como asistente de nómina en Ecuador: del contrato al finiquito, con el rol de pagos, el IESS, los beneficios sociales y un caso práctico final. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.',
+G:[['Contratos y rol de pagos',0,1],['IESS, beneficios y Ministerio del Trabajo',2,4]],
+M:[
+/* ---------- Nivel 1 ---------- */
+{t:'Contratos y Código del Trabajo',L:[
+{t:'El trabajo del asistente de nómina',S:[
+`<h3>Tu papel en la oficina</h3><p>El asistente de nómina se encarga de que cada trabajador <b>cobre bien y a tiempo</b>, y de que la empresa cumpla con el IESS, el SRI y el Ministerio del Trabajo.</p><ul><li>Registrar contratos y avisos de entrada y salida.</li><li>Preparar el rol de pagos cada mes.</li><li>Pagar la planilla del IESS.</li><li>Calcular décimos, vacaciones, utilidades y liquidaciones.</li><li>Retener el impuesto a la renta de los trabajadores que lo deban.</li></ul>${C('Ejemplo','Es como llevar la cuenta de la tienda del barrio: cada fin de mes sabes cuánto le toca a cada uno y nadie se queda sin su pago.')}`,
+`<h3>Las cifras de base (2026)</h3>${T(['Concepto','Valor'],[['Salario básico unificado (SBU)','USD 482 al mes'],['Jornada ordinaria','8 horas al día, 40 a la semana'],['Valor de la hora','Sueldo ÷ 240'],['Aporte personal al IESS','9,45&nbsp;%'],['Aporte patronal total','12,15&nbsp;%']],true)}<p class="note">Ningún trabajador a tiempo completo puede ganar menos del SBU. El SBU cambia cada año: en enero hay que actualizarlo.</p>`,
+{q:'Una empresa quiere pagar USD 450 al mes a un trabajador de jornada completa en 2026. ¿Puede?',o:['Sí, si el trabajador acepta','No, el mínimo es el SBU de USD 482','Sí, durante el periodo de prueba','Sí, si le paga en efectivo'],a:1,e:'El SBU es el mínimo legal para jornada completa, aunque el trabajador acepte menos.'}]},
+{t:'Tipos de contrato',S:[
+`<h3>Los contratos más usados</h3>${T(['Tipo','Para qué se usa'],[['Indefinido','El más común. No tiene fecha de fin'],['Eventual, ocasional o de temporada','Necesidades temporales de la empresa'],['Por obra cierta','Termina al acabar la obra'],['A tiempo parcial','Menos de 40 horas a la semana; el sueldo y los aportes son proporcionales']],true)}`,
+`<h3>Periodo de prueba y registro</h3><ul><li>El primer contrato indefinido puede tener un <b>periodo de prueba de hasta 90 días</b>.</li><li>Durante la prueba, cualquiera de las partes puede terminar el contrato sin indemnización.</li><li>Todo contrato se registra en el <b>SUT</b> del Ministerio del Trabajo dentro de los <b>30 días</b> de firmado.</li><li>El aviso de entrada al IESS se hace <b>desde el primer día</b>, también en la prueba.</li></ul>${C('Ejemplo','Una cajera empieza el 2 de mayo. Ese mismo día se hace su aviso de entrada al IESS, y su contrato se registra en el SUT antes del 1 de junio.')}`,
+{q:'Un trabajador está en periodo de prueba. ¿Desde cuándo se le afilia al IESS?',o:['Al terminar la prueba','Desde el primer día de trabajo','A los 30 días','Solo si lo pide'],a:1,e:'La afiliación es obligatoria desde el primer día, también durante la prueba.'}]},
+{t:'Jornada y horas extras',S:[
+`<h3>Los recargos</h3>${T(['Tipo de hora','Cuándo','Recargo'],[['Suplementaria','Después de la jornada, de lunes a viernes, hasta las 24h00 (máximo 4 al día y 12 a la semana)','50 %'],['Suplementaria nocturna','Entre las 24h00 y las 06h00','100 %'],['Extraordinaria','Sábados, domingos y feriados','100 %'],['Jornada nocturna ordinaria','Entre las 19h00 y las 06h00','25 %']],true)}`,
+`<h3>Cómo se calculan</h3><div class="eq">Valor hora = Sueldo ÷ 240</div>${C('Ejemplo','Sueldo USD 600. Hora normal: 600 ÷ 240 = 2,50. Hora suplementaria: 2,50 × 1,5 = 3,75. Hora extraordinaria: 2,50 × 2 = 5,00. Si trabaja 6 horas suplementarias y 4 extraordinarias: 6 × 3,75 + 4 × 5 = USD 42,50.')}<p class="note">Las horas extras suman a lo ganado: aportan al IESS y entran en el décimo tercero.</p>`,
+{q:'Sueldo USD 840. ¿Cuánto vale una hora suplementaria?',o:['USD 3,50','USD 5,25','USD 7,00','USD 4,20'],a:1,e:'840 ÷ 240 = 3,50 la hora. Con 50 % de recargo: 3,50 × 1,5 = 5,25.'}]}
+],Q:[
+{q:'Salario básico unificado 2026:',o:['USD 460','USD 470','USD 482','USD 500'],a:2,e:'USD 482.'},
+{q:'Jornada ordinaria semanal:',o:['36 horas','40 horas','44 horas','48 horas'],a:1,e:'8 horas diarias, 40 semanales.'},
+{q:'Periodo de prueba máximo en el primer contrato indefinido:',o:['30 días','60 días','90 días','6 meses'],a:2,e:'Hasta 90 días.'},
+{q:'¿En cuántos días se registra el contrato en el SUT?',o:['3','15','30','90'],a:2,e:'Dentro de los 30 días.'},
+{q:'Recargo de una hora trabajada un domingo:',o:['25 %','50 %','100 %','No tiene recargo'],a:2,e:'Las horas extraordinarias (fines de semana y feriados) tienen 100 %.'},
+{q:'Sueldo USD 720. ¿Valor de una hora extraordinaria?',o:['USD 3','USD 4,50','USD 6','USD 7,20'],a:2,e:'720 ÷ 240 = 3; con 100 % de recargo: 6.'},
+{q:'Máximo de horas suplementarias a la semana:',o:['4','8','12','20'],a:2,e:'Hasta 4 al día y 12 a la semana.'},
+{q:'Un contrato de 20 horas semanales es…',o:['Indefinido de jornada completa','A tiempo parcial','Por obra cierta','Ilegal'],a:1,e:'Con menos de 40 horas es a tiempo parcial; el sueldo es proporcional.'}
+]},
+/* ---------- Nivel 2 ---------- */
+{t:'Rol de pagos',L:[
+{t:'Ingresos y descuentos',S:[
+`<h3>Las dos columnas del rol</h3>${T(['Ingresos','Descuentos'],[['Sueldo','Aporte personal IESS 9,45&nbsp;%'],['Horas suplementarias y extraordinarias','Préstamos del IESS (quirografarios e hipotecarios)'],['Comisiones y bonos','Anticipos de sueldo'],['Décimos mensualizados (si los pidió)','Retención de impuesto a la renta'],['Fondos de reserva mensualizados','Pensiones alimenticias ordenadas por un juez']],true)}<div class="eq">Neto a recibir = Total ingresos − Total descuentos</div>`,
+`<h3>Qué aporta al IESS y qué no</h3>${T(['Aporta al IESS','No aporta al IESS'],[['Sueldo','Décimo tercero y décimo cuarto'],['Horas extras','Fondos de reserva'],['Comisiones y bonos','Utilidades'],['','Viáticos']],true)}<p>Lo que aporta forma el <b>total ganado</b>: sobre él se calculan el aporte personal, el patronal, el décimo tercero y los fondos de reserva.</p>${C('Ejemplo','Sueldo 700 + comisiones 100 = total ganado 800. El aporte personal es 800 × 9,45&nbsp;% = 75,60, aunque además reciba su décimo cuarto mensualizado.')}`,
+{q:'¿Cuál de estos rubros NO aporta al IESS?',o:['Comisiones','Horas extras','Décimo tercero','Sueldo'],a:2,e:'Los décimos no forman parte de la base de aportes.'}]},
+{t:'Calcula un rol',S:[
+`<h3>Un rol paso a paso</h3>${C('Caso','Sueldo USD 800, 8 horas suplementarias. Más de un año en la empresa y fondos de reserva mensualizados. No pidió décimos mensualizados.')}${T(['Concepto','Valor'],[['Sueldo','800,00'],['Horas suplementarias: 8 × (800 ÷ 240) × 1,5','40,00'],['<b>Total ganado</b>','<b>840,00</b>'],['(+) Fondos de reserva 8,33&nbsp;%','69,97'],['(−) Aporte personal 9,45&nbsp;%','79,38'],['<b>Neto a recibir</b>','<b>830,59</b>']])}<p>La empresa paga además el aporte patronal: 840 × 12,15&nbsp;% = USD 102,06.</p>`,
+`CALC_ROL`,
+{q:'Sueldo USD 1.000 sin extras. ¿Cuánto es el aporte personal al IESS?',o:['USD 94,50','USD 121,50','USD 83,30','USD 100,00'],a:0,e:'1.000 × 9,45 % = 94,50.'}]},
+{t:'Los asientos del rol',S:[
+`<h3>1. Registro del rol</h3>${C('Caso','Sueldo 600. Aporte personal 56,70. Aporte patronal 72,90.')}${J([['Gasto sueldos',600,''],['Gasto aporte patronal',72.9,''],['IESS por pagar','',129.6],['Sueldos por pagar','',543.3]])}<p>El IESS por pagar junta los dos aportes: 56,70 + 72,90 = 129,60.</p>`,
+`<h3>2. Rol con anticipo descontado</h3><p>A mitad de mes se le dio un anticipo de USD 200:</p>${J([['Anticipos a empleados',200,''],['Bancos','',200]])}<p>Al cerrar el rol (sueldo 800), el anticipo se descuenta:</p>${J([['Gasto sueldos',800,''],['Gasto aporte patronal',97.2,''],['IESS por pagar','',172.8],['Anticipos a empleados','',200],['Sueldos por pagar','',524.4]])}`,
+`<h3>3. Provisión de beneficios sociales</h3><p>Cada mes se reconoce la parte de los beneficios que se pagarán después. Con total ganado de USD 900:</p>${J([['Gasto décimo tercero',75,''],['Gasto décimo cuarto',40.17,''],['Gasto vacaciones',37.5,''],['Décimo tercero por pagar','',75],['Décimo cuarto por pagar','',40.17],['Vacaciones por pagar','',37.5]])}<p class="note">Décimo tercero: 900 ÷ 12. Décimo cuarto: 482 ÷ 12. Vacaciones: 900 ÷ 24.</p>`,
+{q:'En el asiento del rol, ¿por qué el aporte personal no aparece como gasto?',o:['Porque lo paga el trabajador: se descuenta de su sueldo','Porque es un ingreso','Porque no se paga','Porque es un activo'],a:0,e:'El aporte personal sale del sueldo del trabajador. El gasto de la empresa es el aporte patronal.'}]}
+],Q:[
+{q:'Neto a recibir =',o:['Total ingresos + descuentos','Total ingresos − total descuentos','Solo el sueldo','Sueldo − aporte patronal'],a:1,e:'Ingresos menos descuentos.'},
+{q:'Sueldo 700 y comisiones 150. ¿Total ganado?',o:['700','850','150','550'],a:1,e:'Las comisiones aportan: 700 + 150 = 850.'},
+{q:'¿Qué descuento NO va en el rol?',o:['Aporte personal','Préstamo del IESS','Aporte patronal','Anticipo de sueldo'],a:2,e:'El aporte patronal lo paga la empresa, no se descuenta al trabajador.'},
+{q:'Fondos de reserva mensualizados sobre total ganado de 600:',o:['49,98','50,00','56,70','72,90'],a:0,e:'600 × 8,33 % = 49,98.'},
+{q:'Aporte patronal sobre total ganado de 1.000:',o:['94,50','111,50','121,50','216,00'],a:2,e:'1.000 × 12,15 % = 121,50.'},
+{q:'Provisión mensual del décimo cuarto en 2026:',o:['40,17','48,20','482,00','37,50'],a:0,e:'482 ÷ 12 = 40,17.'},
+{q:'Un anticipo de sueldo entregado se registra como…',o:['Gasto','Activo: Anticipos a empleados','Pasivo','Ingreso'],a:1,e:'Es dinero que el trabajador devolverá con su rol: un activo.'},
+{q:'Provisión mensual de vacaciones con total ganado de 1.200:',o:['50','100','60','24'],a:0,e:'1.200 ÷ 24 = 50.'}
+]},
+/* ---------- Nivel 3 ---------- */
+{t:'IESS y renta del empleado',L:[
+{t:'Afiliación y planilla',S:[
+`<h3>Avisos y plazos</h3>${T(['Trámite','Cuándo'],[['Aviso de entrada','Desde el primer día de trabajo'],['Planilla de aportes','Cada mes, hasta el día 15 del mes siguiente'],['Aviso de salida','Dentro de los 3 días siguientes a la salida'],['Cambio de sueldo','En el mes en que cambia']],true)}<p>Todo se hace en el <b>Sistema de Empleadores</b> del IESS en línea.</p>`,
+`<h3>Los aportes</h3>${T(['Aporte','%','Quién lo paga'],[['Personal','9,45 %','El trabajador (se descuenta en el rol)'],['Patronal IESS','11,15 %','El empleador'],['SECAP','0,50 %','El empleador'],['IECE','0,50 %','El empleador'],['<b>Total patronal</b>','<b>12,15 %</b>','El empleador'],['<b>Total de la planilla</b>','<b>21,60 %</b>','']],true)}${C('Ojo','Pagar tarde la planilla genera intereses y multas y puede dejar al trabajador sin atención médica. Es lo primero que se paga cada mes.')}`,
+{q:'Total ganado de USD 1.000. ¿Cuánto se paga en la planilla del IESS (personal + patronal)?',o:['USD 94,50','USD 121,50','USD 216,00','USD 100,00'],a:2,e:'21,60 % de 1.000 = 216: 94,50 del trabajador y 121,50 de la empresa.'}]},
+{t:'Fondos de reserva',S:[
+`<h3>Desde el segundo año</h3><p>Desde el <b>mes 13</b> con el mismo empleador, el trabajador recibe el <b>8,33&nbsp;%</b> de lo ganado (un sueldo al año).</p>${T(['Opción','Cómo se paga'],[['Mensualizado','Se le paga en el rol cada mes'],['Acumulado en el IESS','Se deposita junto con la planilla y el IESS lo guarda a su nombre']],true)}<p>El trabajador elige la opción en el IESS en línea.</p>`,
+`<h3>Los asientos</h3><p>Total ganado USD 900: fondos de reserva 900 × 8,33&nbsp;% = 74,97.</p><h4>Si los acumula en el IESS</h4>${J([['Gasto fondos de reserva',74.97,''],['IESS por pagar','',74.97]])}<h4>Si los cobra en el rol</h4>${J([['Gasto fondos de reserva',74.97,''],['Sueldos por pagar','',74.97]])}`,
+{q:'Un trabajador cumple 8 meses en la empresa. ¿Recibe fondos de reserva?',o:['Sí, desde el primer mes','No, recién desde el mes 13','Solo en diciembre','Solo si los pide'],a:1,e:'Los fondos de reserva empiezan después del primer año, desde el mes 13.'}]},
+{t:'El impuesto a la renta del trabajador',S:[
+`<h3>El empleador retiene cada mes</h3><ol><li>En enero, el trabajador entrega su <b>proyección de gastos personales</b>.</li><li>El empleador proyecta sus ingresos del año y resta el aporte personal.</li><li>Calcula el impuesto con la tabla del año y resta la rebaja por gastos personales.</li><li>Divide el impuesto para los meses que quedan y lo retiene en el rol.</li><li>Lo declara en el <b>formulario 103</b> cada mes.</li><li>En enero del año siguiente entrega el <b>formulario 107</b> a cada trabajador y presenta el <b>RDEP</b>.</li></ol>`,
+`<h3>Ejemplo</h3>${C('Caso','Sueldo USD 3.000 al mes. Gastos personales proyectados USD 5.000, sin cargas.')}${T(['Paso','Valor'],[['Ingresos del año (12 × 3.000)','36.000,00'],['(−) Aporte personal 9,45 %','3.402,00'],['<b>Base imponible</b>','<b>32.598,00</b>'],['Impuesto: 1.412 + (32.598 − 26.700) × 15 %','2.296,70'],['(−) Rebaja: 18 % × 5.000','900,00'],['<b>Impuesto del año</b>','<b>1.396,70</b>'],['<b>Retención mensual (÷ 12)</b>','<b>116,39</b>']])}<p class="small">Los décimos tercero y cuarto no pagan impuesto a la renta.</p>`,
+`CALC_IR`,
+`<h3>El asiento del rol con retención</h3>${J([['Gasto sueldos',3000,''],['Gasto aporte patronal',364.5,''],['IESS por pagar','',648],['Retención en la fuente IR por pagar','',116.39],['Sueldos por pagar','',2600.11]])}<p>IESS: 283,50 personal + 364,50 patronal = 648. Al trabajador: 3.000 − 283,50 − 116,39 = 2.600,11.</p>`,
+{q:'¿Qué formulario entrega el empleador a cada trabajador en enero?',o:['El 103','El 104','El 107','El 101'],a:2,e:'El formulario 107 resume lo que ganó y lo que se le retuvo en el año.'}]}
+],Q:[
+{q:'¿Cuándo se hace el aviso de entrada al IESS?',o:['Desde el primer día de trabajo','A los 30 días','Al terminar la prueba','En enero'],a:0,e:'Desde el primer día.'},
+{q:'La planilla del IESS se paga hasta el día…',o:['5','10','15','28'],a:2,e:'Hasta el 15 del mes siguiente.'},
+{q:'Aporte personal al IESS:',o:['9,45 %','11,15 %','12,15 %','21,60 %'],a:0,e:'9,45 %.'},
+{q:'Aporte patronal total:',o:['9,45 %','11,15 %','12,15 %','21,60 %'],a:2,e:'11,15 + 0,50 + 0,50 = 12,15 %.'},
+{q:'Fondos de reserva:',o:['4,17 %','8,33 %','9,45 %','12,15 %'],a:1,e:'8,33 % de lo ganado, desde el mes 13.'},
+{q:'¿Dentro de cuántos días se hace el aviso de salida?',o:['3','15','30','60'],a:0,e:'Dentro de los 3 días siguientes.'},
+{q:'¿En qué formulario declara el empleador la renta retenida a sus trabajadores?',o:['101','103','104','107'],a:1,e:'En el 103, cada mes.'},
+{q:'¿Qué anexo presenta el empleador en enero con los sueldos del año?',o:['ATS','RDEP','APS','Ninguno'],a:1,e:'El RDEP (relación de dependencia).'}
+]},
+/* ---------- Nivel 4 ---------- */
+{t:'Beneficios sociales y liquidación',L:[
+{t:'Décimo tercero y décimo cuarto',S:[
+`<h3>Los dos décimos</h3>${T(['','Décimo tercero','Décimo cuarto'],[['Valor','1/12 de todo lo ganado en el periodo','Un SBU al año (USD 482 en 2026), según el tiempo trabajado'],['Periodo','1 de diciembre a 30 de noviembre','Costa y Galápagos: marzo a febrero. Sierra y Amazonía: agosto a julio'],['Se paga hasta','24 de diciembre','Costa: 15 de marzo. Sierra: 15 de agosto'],['¿Mensualizado?','Si el trabajador lo pide','Si el trabajador lo pide'],['¿Aporta al IESS?','No','No']],true)}`,
+`<h3>Cuando no trabajó todo el periodo</h3>${C('Décimo tercero','Una trabajadora entró el 1 de junio con sueldo de USD 600. Del 1 de junio al 30 de noviembre ganó 6 × 600 = 3.600. Décimo tercero: 3.600 ÷ 12 = <b>USD 300</b>.')}${C('Décimo cuarto (Sierra)','Un trabajador de Cuenca entró el 1 de marzo de 2026. Del 1 de marzo al 31 de julio son 5 meses. Décimo cuarto: 482 × 5 ÷ 12 = <b>USD 200,83</b>, pagado hasta el 15 de agosto.')}`,
+{q:'Un trabajador de Guayaquil trabajó todo el periodo. ¿Hasta cuándo recibe su décimo cuarto?',o:['15 de marzo','15 de abril','15 de agosto','24 de diciembre'],a:0,e:'En la Costa y Galápagos el décimo cuarto se paga hasta el 15 de marzo.'}]},
+{t:'Vacaciones y utilidades',S:[
+`<h3>Vacaciones</h3><ul><li><b>15 días</b> de descanso pagado por cada año completo de trabajo.</li><li>Desde el <b>quinto año</b>, un día más por cada año adicional (hasta 15 días adicionales).</li><li>Si el trabajador sale sin haberlas tomado, se le pagan: <b>1/24 de lo ganado</b> en el periodo.</li></ul>${C('Ejemplo','Un trabajador ganó USD 9.600 en su último año y no tomó vacaciones. Se le pagan 9.600 ÷ 24 = USD 400.')}`,
+`<h3>Utilidades (15&nbsp;%)</h3><p>Las empresas y personas obligadas a llevar contabilidad que tengan utilidades reparten el <b>15&nbsp;%</b> de la utilidad contable a sus trabajadores, hasta el <b>15 de abril</b>:</p><ul><li><b>10&nbsp;%</b> entre todos, según los días trabajados.</li><li><b>5&nbsp;%</b> según las cargas familiares de cada uno y sus días trabajados.</li></ul>${J([['Gasto participación trabajadores',4500,''],['Participación trabajadores por pagar','',4500]])}<p class="note">En el ejemplo, la utilidad contable es USD 30.000: el 15&nbsp;% es 4.500.</p>`,
+{q:'Utilidad contable de USD 20.000 y 4 trabajadores que trabajaron todo el año. ¿Cuánto recibe cada uno del 10 %?',o:['USD 200','USD 500','USD 750','USD 2.000'],a:1,e:'10 % de 20.000 = 2.000. Divididos para 4 trabajadores con los mismos días: 500 cada uno.'}]},
+{t:'Terminación y liquidación',S:[
+`<h3>Lo que siempre se paga al salir</h3><ul><li>Sueldo de los días trabajados del último mes.</li><li>Décimos tercero y cuarto proporcionales.</li><li>Vacaciones no tomadas.</li><li>Fondos de reserva pendientes.</li></ul><h4>Según la causa, además</h4>${T(['Causa','Pago adicional'],[['Renuncia (desahucio)','Bonificación por desahucio: 25&nbsp;% de la última remuneración por cada año de servicio'],['Despido intempestivo','Indemnización: hasta 3 años de servicio, 3 remuneraciones; más de 3 años, 1 remuneración por año (máximo 25). Además, la bonificación por desahucio'],['Visto bueno aprobado por el inspector','Sin indemnización'],['Fin del periodo de prueba','Sin indemnización']],true)}`,
+`<h3>Ejemplo de liquidación</h3>${C('Caso','Trabajadora de la Sierra con sueldo USD 900 y 4 años de servicio, despedida el 31 de mayo de 2026. Tenía 15 días de vacaciones pendientes. Fondos de reserva pagados cada mes.')}${T(['Concepto','Valor'],[['Sueldo de mayo','900,00'],['(−) Aporte personal 9,45 %','85,05'],['Décimo tercero proporcional (dic–may: 6/12 × 900)','450,00'],['Décimo cuarto proporcional (ago–may: 10/12 × 482)','401,67'],['Vacaciones no tomadas (15 días)','450,00'],['Indemnización por despido (4 × 900)','3.600,00'],['Bonificación por desahucio (25 % × 900 × 4)','900,00'],['<b>Total a pagar</b>','<b>6.616,62</b>']])}`,
+`<h3>El asiento de la liquidación</h3><p>Los décimos y las vacaciones ya estaban provisionados. El aporte patronal se registra aparte, con el rol del mes.</p>${J([['Gasto sueldos',900,''],['Décimo tercero por pagar',450,''],['Décimo cuarto por pagar',401.67,''],['Vacaciones por pagar',450,''],['Gasto indemnizaciones laborales',3600,''],['Gasto bonificación por desahucio',900,''],['IESS por pagar','',85.05],['Bancos','',6616.62]])}<p class="note">Después se registra el acta de finiquito en el SUT y se hace el aviso de salida en el IESS.</p>`,
+{q:'Despido intempestivo con 2 años de servicio y sueldo USD 700. ¿Indemnización, sin contar el desahucio?',o:['USD 1.400','USD 2.100','USD 700','USD 350'],a:1,e:'Hasta 3 años de servicio se pagan 3 remuneraciones: 3 × 700 = 2.100.'}]}
+],Q:[
+{q:'El décimo tercero equivale a…',o:['Un SBU','1/12 de lo ganado en el periodo','El 8,33 % del sueldo de diciembre','15 días de sueldo'],a:1,e:'La doceava parte de todo lo ganado entre diciembre y noviembre.'},
+{q:'¿Hasta cuándo se paga el décimo tercero?',o:['15 de marzo','15 de abril','15 de agosto','24 de diciembre'],a:3,e:'Hasta el 24 de diciembre.'},
+{q:'Décimo cuarto en la Sierra: periodo de cálculo',o:['Enero a diciembre','Marzo a febrero','Agosto a julio','Diciembre a noviembre'],a:2,e:'Sierra y Amazonía: agosto a julio.'},
+{q:'Días de vacaciones por año completo de trabajo:',o:['10','12','15','30'],a:2,e:'15 días.'},
+{q:'Vacaciones no tomadas, con USD 7.200 ganados en el periodo:',o:['USD 300','USD 600','USD 450','USD 240'],a:0,e:'7.200 ÷ 24 = 300.'},
+{q:'¿Hasta cuándo se pagan las utilidades?',o:['31 de marzo','15 de abril','30 de abril','24 de diciembre'],a:1,e:'Hasta el 15 de abril.'},
+{q:'Bonificación por desahucio con 6 años de servicio y sueldo USD 800:',o:['USD 800','USD 1.200','USD 4.800','USD 200'],a:1,e:'25 % × 800 × 6 = 1.200.'},
+{q:'Si el contrato termina por visto bueno aprobado por el inspector…',o:['Se paga indemnización doble','No hay indemnización','Se pagan 3 sueldos','Se paga solo el desahucio'],a:1,e:'El visto bueno no da derecho a indemnización. Igual se pagan los valores pendientes.'}
+]},
+/* ---------- Nivel 5 ---------- */
+{t:'Ministerio del Trabajo y caso práctico',L:[
+{t:'El SUT del Ministerio del Trabajo',S:[
+`<h3>Para qué sirve el SUT</h3>${T(['Trámite','Cuándo'],[['Registro de contratos','Dentro de los 30 días de firmado'],['Acta de finiquito','Cuando sale un trabajador'],['Registro del décimo tercero','Después de pagarlo, en el plazo que fija el Ministerio'],['Registro del décimo cuarto','Después de pagarlo, en el plazo que fija el Ministerio'],['Registro de utilidades','Después de pagarlas, en el plazo que fija el Ministerio']],true)}<p class="note">El Ministerio publica cada año las fechas de registro. Anótalas en tu calendario apenas salgan.</p>`,
+`<h3>Lo que revisa el inspector</h3><ul><li>Contratos firmados y registrados.</li><li>Roles de pago firmados o con constancia de pago.</li><li>Pagos de décimos y utilidades a tiempo.</li><li>Afiliación al IESS desde el primer día.</li><li>Actas de finiquito de quienes salieron.</li></ul>${C('Consejo','Guarda una carpeta por trabajador con su contrato, sus roles, sus avisos del IESS y sus registros del SUT. Si llega una inspección, lo tienes todo a mano.')}`,
+{q:'Una empresa pagó el décimo tercero el 20 de diciembre. ¿Qué le falta?',o:['Nada','Registrar el pago en el SUT','Declararlo en el 104','Pagarlo otra vez'],a:1,e:'Los décimos pagados se registran en el SUT del Ministerio del Trabajo.'}]},
+{t:'El calendario laboral',S:[
+`<h3>Un año de nómina</h3>${T(['Cuándo','Qué','Dónde'],[['Primer día de trabajo','Aviso de entrada','IESS'],['30 días desde el contrato','Registro del contrato','SUT'],['Cada mes, hasta el día 15','Planilla de aportes y fondos de reserva','IESS'],['Cada mes','Retención de renta de empleados (formulario 103)','SRI'],['Enero','Formulario 107 a cada trabajador y RDEP','SRI'],['15 de marzo / 15 de agosto','Décimo cuarto (Costa / Sierra)','Pago y registro en SUT'],['15 de abril','Pago de utilidades','Pago y registro en SUT'],['24 de diciembre','Décimo tercero','Pago y registro en SUT'],['Al salir un trabajador','Aviso de salida y acta de finiquito','IESS y SUT']],true)}`,
+{q:'Una empresa de Quito: ¿cuándo paga el décimo cuarto?',o:['15 de marzo','15 de abril','15 de agosto','24 de diciembre'],a:2,e:'En la Sierra, hasta el 15 de agosto.'}]},
+{t:'Caso práctico: el rol de diciembre de Panadería Sol S.A.S.',S:[
+`<h3>Los datos</h3><p>Panadería Sol S.A.S. (empresa de ejemplo) está en Quito y tiene 3 trabajadores. Rol de diciembre de 2026:</p>${T(['Trabajador','Sueldo','Antigüedad','Fondos de reserva','Horas extras'],[['Panadero A','482,00','Entró el 1 de junio','Todavía no','—'],['Vendedora B','700,00','3 años','Mensualizados','—'],['Supervisor C','1.000,00','2 años','En el IESS','4 suplementarias']],true)}<p>Antes de seguir, calcula el total ganado de cada uno.</p>`,
+`<h3>El rol de cada trabajador</h3>${T(['Concepto','A','B','C'],[['Sueldo','482,00','700,00','1.000,00'],['Horas suplementarias: 4 × (1.000 ÷ 240) × 1,5','—','—','25,00'],['<b>Total ganado</b>','<b>482,00</b>','<b>700,00</b>','<b>1.025,00</b>'],['(+) Fondos de reserva en el rol','—','58,31','—'],['(−) Aporte personal 9,45 %','45,55','66,15','96,86'],['<b>Neto a recibir</b>','<b>436,45</b>','<b>692,16</b>','<b>928,14</b>']],true)}`,
+{q:'¿Cuánto recibe la Vendedora B en su rol de diciembre?',o:['USD 633,85','USD 692,16','USD 700,00','USD 758,31'],a:1,e:'700 + 58,31 de fondos de reserva − 66,15 de aporte personal = 692,16.'},
+`<h3>La planilla del IESS (hasta el 15 de enero)</h3>${T(['Concepto','Valor'],[['Aporte personal (45,55 + 66,15 + 96,86)','208,56'],['Aporte patronal 12,15 % (58,56 + 85,05 + 124,54)','268,15'],['Fondos de reserva del Supervisor C (8,33 % × 1.025)','85,38'],['<b>Total de la planilla</b>','<b>562,09</b>']])}`,
+`<h3>El asiento del rol</h3>${J([['Gasto sueldos',2182,''],['Gasto horas extras',25,''],['Gasto aporte patronal',268.15,''],['Gasto fondos de reserva',143.69,''],['IESS por pagar','',562.09],['Sueldos por pagar','',2056.75]])}<p>Fondos de reserva: 58,31 (B, en el rol) + 85,38 (C, en el IESS) = 143,69.</p>`,
+`<h3>El décimo tercero (hasta el 24 de diciembre)</h3><p>Periodo: 1 de diciembre de 2025 al 30 de noviembre de 2026. Las horas extras de diciembre entran en el periodo siguiente.</p>${T(['Trabajador','Cálculo','Valor'],[['Panadero A','6 meses × 482 ÷ 12','241,00'],['Vendedora B','12 × 700 ÷ 12','700,00'],['Supervisor C','12 × 1.000 ÷ 12','1.000,00'],['<b>Total</b>','','<b>1.941,00</b>']])}${J([['Décimo tercero por pagar',1941,''],['Bancos','',1941]])}<p>Luego se registra el pago en el SUT.</p>`,
+{q:'¿Cuánto paga Panadería Sol en la planilla del IESS de diciembre?',o:['USD 476,71','USD 562,09','USD 268,15','USD 2.056,75'],a:1,e:'208,56 de aportes personales + 268,15 patronales + 85,38 de fondos de reserva de C = 562,09.'},
+`<h3>Lo que aprendiste en este caso</h3><ul><li>Las horas extras suman al total ganado y aportan al IESS.</li><li>Los fondos de reserva empiezan en el mes 13 y pueden ir al rol o al IESS.</li><li>La planilla junta aportes personales, patronales y fondos de reserva.</li><li>El décimo tercero se calcula con lo ganado de diciembre a noviembre.</li><li>Cada pago se registra donde corresponde: IESS, SRI o SUT.</li></ul>${C('Siguiente paso','Practica estos asientos en el Taller de asientos de este curso.')}`]}
+],Q:[
+{q:'¿Dónde se registra el acta de finiquito?',o:['En el SRI','En el SUT del Ministerio del Trabajo','En el banco','En la Superintendencia'],a:1,e:'El acta de finiquito se registra en el SUT.'},
+{q:'¿Dónde se registran los contratos de trabajo?',o:['En el SUT','En el IESS','En el SRI','En el municipio'],a:0,e:'En el SUT, dentro de los 30 días.'},
+{q:'¿Qué se paga cada mes hasta el día 15?',o:['El décimo tercero','La planilla del IESS','Las utilidades','El formulario 107'],a:1,e:'La planilla de aportes y fondos de reserva.'},
+{q:'En el caso de Panadería Sol, ¿por qué el Panadero A no recibe fondos de reserva?',o:['Porque gana el SBU','Porque no cumple todavía un año','Porque no los pidió','Porque es de la Sierra'],a:1,e:'Entró el 1 de junio: los fondos de reserva empiezan en el mes 13.'},
+{q:'Décimo tercero de un trabajador que ganó USD 4.800 en el periodo:',o:['USD 400','USD 482','USD 4.800','USD 200'],a:0,e:'4.800 ÷ 12 = 400.'},
+{q:'Las horas extras trabajadas en diciembre entran en el décimo tercero de…',o:['Este año','El año siguiente','Ninguno','El décimo cuarto'],a:1,e:'El periodo empieza el 1 de diciembre: esas horas cuentan para el siguiente décimo tercero.'},
+{q:'¿Qué revisa un inspector del trabajo?',o:['Solo las facturas','Contratos, roles, décimos, afiliación y finiquitos','Solo el RUC','Las ventas del mes'],a:1,e:'Revisa que se cumpla con los derechos del trabajador.'},
+{q:'¿Qué entrega el empleador a cada trabajador en enero?',o:['El formulario 107','El acta de finiquito','El RIDE','El ATS'],a:0,e:'El formulario 107 con lo ganado y retenido en el año.'}
+]}
+],
+EJ:[
+{tm:'Rol de pagos',t:'Rol sin horas extras',e:'Registra el rol de un trabajador con sueldo de USD 600. Aporte personal 9,45 % y patronal 12,15 %. Todavía no se paga.',
+ s:[['Gasto sueldos',600,''],['Gasto aporte patronal',72.9,''],['IESS por pagar','',129.6],['Sueldos por pagar','',543.3]],d:['Bancos','Gasto décimo tercero','Anticipos a empleados'],x:'Personal 56,70 + patronal 72,90 = 129,60 al IESS. Al trabajador: 600 − 56,70 = 543,30.'},
+{tm:'Rol de pagos',t:'Rol con horas suplementarias',e:'Sueldo USD 720 y 8 horas suplementarias. Registra el rol (aportes redondeados al centavo).',
+ s:[['Gasto sueldos',720,''],['Gasto horas extras',36,''],['Gasto aporte patronal',91.85,''],['IESS por pagar','',163.29],['Sueldos por pagar','',684.56]],d:['Gasto fondos de reserva','Bancos','Décimo tercero por pagar'],x:'Horas: 8 × 3 × 1,5 = 36. Total ganado 756. Personal 71,44, patronal 91,85. Neto 756 − 71,44 = 684,56.'},
+{tm:'Rol de pagos',t:'Rol con préstamo del IESS',e:'Sueldo USD 1.000. El trabajador tiene un préstamo quirografario: se le descuentan USD 80, que se pagan al IESS con la planilla.',
+ s:[['Gasto sueldos',1000,''],['Gasto aporte patronal',121.5,''],['IESS por pagar','',296],['Sueldos por pagar','',825.5]],d:['Anticipos a empleados','Bancos','Gasto horas extras'],x:'IESS: 94,50 + 121,50 + 80 = 296. Neto: 1.000 − 94,50 − 80 = 825,50.'},
+{tm:'Rol de pagos',t:'Anticipo de sueldo',e:'A mitad de mes se entrega a un trabajador un anticipo de USD 200 por transferencia.',
+ s:[['Anticipos a empleados',200,''],['Bancos','',200]],d:['Gasto sueldos','Sueldos por pagar','IESS por pagar'],x:'El anticipo es un activo: se descontará en el rol.'},
+{tm:'Rol de pagos',t:'Rol con anticipo descontado',e:'Sueldo USD 800. Se descuenta el anticipo de USD 200 entregado a mitad de mes.',
+ s:[['Gasto sueldos',800,''],['Gasto aporte patronal',97.2,''],['IESS por pagar','',172.8],['Anticipos a empleados','',200],['Sueldos por pagar','',524.4]],d:['Bancos','Gasto horas extras','Vacaciones por pagar'],x:'Personal 75,60 + patronal 97,20 = 172,80. Neto: 800 − 75,60 − 200 = 524,40.'},
+{tm:'IESS',t:'Pago de la planilla',e:'Se paga la planilla del IESS por USD 296.',
+ s:[['IESS por pagar',296,''],['Bancos','',296]],d:['Gasto aporte patronal','Sueldos por pagar','Retención en la fuente IR por pagar'],x:'Se cancela la deuda con el IESS antes del día 15.'},
+{tm:'IESS',t:'Fondos de reserva en el IESS',e:'Un trabajador con total ganado de USD 900 acumula sus fondos de reserva en el IESS.',
+ s:[['Gasto fondos de reserva',74.97,''],['IESS por pagar','',74.97]],d:['Sueldos por pagar','Bancos','Gasto aporte patronal'],x:'900 × 8,33 % = 74,97. Se paga con la planilla.'},
+{tm:'IESS',t:'Rol con retención de renta',e:'Sueldo USD 3.000. Retención mensual de impuesto a la renta USD 116,39. Registra el rol.',
+ s:[['Gasto sueldos',3000,''],['Gasto aporte patronal',364.5,''],['IESS por pagar','',648],['Retención en la fuente IR por pagar','',116.39],['Sueldos por pagar','',2600.11]],d:['Anticipos a empleados','Bancos','Gasto impuesto a la renta'],x:'IESS: 283,50 + 364,50 = 648. Neto: 3.000 − 283,50 − 116,39 = 2.600,11.'},
+{tm:'Beneficios',t:'Provisión mensual de beneficios',e:'Total ganado del mes USD 900. Registra la provisión del décimo tercero, el décimo cuarto (SBU 482) y las vacaciones.',
+ s:[['Gasto décimo tercero',75,''],['Gasto décimo cuarto',40.17,''],['Gasto vacaciones',37.5,''],['Décimo tercero por pagar','',75],['Décimo cuarto por pagar','',40.17],['Vacaciones por pagar','',37.5]],d:['Bancos','Gasto fondos de reserva','IESS por pagar'],x:'900 ÷ 12 = 75; 482 ÷ 12 = 40,17; 900 ÷ 24 = 37,50.'},
+{tm:'Beneficios',t:'Pago del décimo tercero',e:'El 20 de diciembre se paga el décimo tercero provisionado de USD 1.941.',
+ s:[['Décimo tercero por pagar',1941,''],['Bancos','',1941]],d:['Gasto décimo tercero','IESS por pagar','Sueldos por pagar'],x:'Ya estaba provisionado: se cancela el pasivo.'},
+{tm:'Beneficios',t:'Provisión de utilidades',e:'La utilidad contable del año es USD 30.000. Registra el 15 % de participación de trabajadores.',
+ s:[['Gasto participación trabajadores',4500,''],['Participación trabajadores por pagar','',4500]],d:['Bancos','Gasto impuesto a la renta','Sueldos por pagar'],x:'30.000 × 15 % = 4.500, a pagar hasta el 15 de abril.'},
+{tm:'Beneficios',t:'Pago de utilidades',e:'En abril se pagan las utilidades de USD 4.500.',
+ s:[['Participación trabajadores por pagar',4500,''],['Bancos','',4500]],d:['Gasto participación trabajadores','IESS por pagar','Décimo tercero por pagar'],x:'Se cancela el pasivo. Luego se registra en el SUT.'},
+{tm:'Liquidación',t:'Liquidación por despido',e:'Despido intempestivo: sueldo de mayo 900, aporte personal 85,05, décimo tercero 450, décimo cuarto 401,67 y vacaciones 450 (ya provisionados), indemnización 3.600 y desahucio 900. Se paga por transferencia.',
+ s:[['Gasto sueldos',900,''],['Décimo tercero por pagar',450,''],['Décimo cuarto por pagar',401.67,''],['Vacaciones por pagar',450,''],['Gasto indemnizaciones laborales',3600,''],['Gasto bonificación por desahucio',900,''],['IESS por pagar','',85.05],['Bancos','',6616.62]],d:['Gasto décimo tercero','Anticipos a empleados','Sueldos por pagar'],x:'Total a pagar: 6.701,67 − 85,05 = 6.616,62.'}
+]};
+
+</script>
+<script>
 /* Biblioteca: el curso base usa M y EJ ya cargados; los demás se agregan con window.C_<id> */
 window.ICO={base:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/>',contable:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1M12 11h1M15 11h1M8 15h1M12 15h1M15 15h1"/>',tributario:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',nomina:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>'};
 window.CURSOS=[
