@@ -153,13 +153,14 @@ code{background:var(--beige);padding:1px 6px;border-radius:4px;overflow-wrap:any
 .lh{font:700 15px "Libre Franklin",sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px}
 .lh small{font:400 13px "Source Sans 3",sans-serif}
 .lg{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:860px){.lg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(min-width:860px){.lg{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(max-width:520px){.cc{padding:11px}.cc .ic{width:36px;height:36px;margin-bottom:2px}.cc .ic svg{width:20px;height:20px}.cc h3{font-size:15px}.cc .k,.cc .cm{font-size:12px}.cc.soon .cm{display:none}.cc .go3{font-size:12.5px;padding-top:8px}.cover{padding:20px 16px 18px}.cover h1{font-size:40px;margin:2px 0 4px}.cover p{font-size:15px}.lib{padding-top:14px}.lh{margin-bottom:8px}}
 .cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
 button.cc:hover{border-color:var(--debe);transform:translateY(-1px)}
 .cc .ic{width:44px;height:44px;border-radius:12px;background:var(--lila);color:var(--debe);display:grid;place-items:center;margin-bottom:6px}
 .cc .ic svg{width:24px;height:24px}
-.cc .k{color:var(--haber);font-size:12px;font-weight:600}.cc h3{font-size:17px;color:var(--ink);line-height:1.2}
+.cc .k{color:var(--haber);font-size:12px;font-weight:600}
+.cc .nv{background:var(--lila);color:var(--debe);border-radius:999px;padding:1px 8px;margin-left:4px;font-size:11px}.cc h3{font-size:17px;color:var(--ink);line-height:1.2}
 .cc .cm{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:8px}
 .bar2{flex:1;height:6px;background:var(--beige);border-radius:3px;overflow:hidden;min-width:40px}.bar2 i{display:block;height:100%;background:var(--debe)}
 .cc .go3{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font:700 14px "Libre Franklin",sans-serif;color:var(--debe)}
@@ -1231,15 +1232,147 @@ EJ:[
 
 </script>
 <script>
+/* Curso práctico: Reportes a la UAFE (Ecuador, normas vigentes a diciembre de 2026) */
+window.C_uafe={id:'uafe',k:'Curso práctico',t:'Reportes a la UAFE',key:'contlex-uafe',nuevo:true,
+d:'RESU, NO RESU, ROS y NO ROS paso a paso.',
+p:'Cinco niveles para cumplir con la UAFE en Ecuador: quién reporta, cómo analizar cada operación y cómo presentar el RESU, el NO RESU, el ROS y el NO ROS, con la ley vigente y un caso práctico final. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.',
+G:[['Bases y análisis',0,1],['Reportes y cumplimiento',2,4]],
+M:[
+/* ---------- Nivel 1 ---------- */
+{t:'La UAFE y los sujetos obligados',L:[
+{t:'Qué es el lavado de activos',S:[
+`<h3>Dinero sucio que se quiere ver limpio</h3><p>Lavar activos es hacer que el dinero de un delito parezca ganado de forma legal. Suele pasar en tres etapas:</p>${T(['Etapa','Qué pasa','Ejemplo'],[['Colocación','El dinero entra a la economía','Se deposita efectivo en pequeñas cantidades'],['Estratificación','Se mueve muchas veces para borrar el rastro','Transferencias entre cuentas y empresas'],['Integración','Vuelve como si fuera legal','Se compra un auto o una casa']],true)}${C('Ejemplo','Es como lavar una camiseta manchada: se mete al agua, se restriega y al final sale «limpia». Los reportes a la UAFE sirven para ver la mancha antes de que desaparezca.')}`,
+`<h3>Qué hace la UAFE</h3><p>La <b>Unidad de Análisis Financiero y Económico (UAFE)</b> recibe reportes de operaciones, los analiza y, si encuentra indicios, informa a la Fiscalía. No sanciona delitos: los detecta a tiempo.</p><p>La norma principal es la <b>Ley Orgánica de Prevención, Detección y Combate del Delito de Lavado de Activos y de la Financiación de Otros Delitos</b> (Registro Oficial 610, 29 de julio de 2024), con sus reformas.</p>`,
+{q:'Una persona deposita muchas veces pequeñas cantidades de efectivo para no llamar la atención. ¿En qué etapa del lavado está?',o:['Integración','Estratificación','Colocación','Ninguna'],a:2,e:'Meter el dinero en la economía, a veces en partes pequeñas, es la etapa de colocación.'}]},
+{t:'Quién debe reportar',S:[
+`<h3>Los sujetos obligados</h3><p>Son las personas y empresas que la ley obliga a reportar a la UAFE. Además de los bancos, hay muchos negocios no financieros:</p><ul><li>Venta de vehículos, embarcaciones y aeronaves.</li><li>Inmobiliarias y constructoras.</li><li>Joyerías, casas de empeño, anticuarios y arte.</li><li>Agencias de turismo y transporte de dinero o encomiendas.</li><li>Notarías, registradores, abogados y <b>contadores</b>.</li><li>Clubes de fútbol profesional y organizadores de rifas.</li></ul><p class="note">La lista completa está en la página de la UAFE. Desde septiembre de 2025, el certificado de RUC indica si el contribuyente debe registrarse en la UAFE.</p>`,
+`<h3>El código de registro</h3><ul><li>Cada sujeto obligado pide su <b>código de registro</b> a la UAFE.</li><li>Debe mantener sus datos al día y avisar cualquier cambio en un término máximo de <b>15 días</b>.</li><li>Operar sin código es una infracción muy grave.</li></ul>${C('Ejemplo','Una clienta abre una concesionaria de autos usados. Su RUC dice que debe registrarse en la UAFE. Antes de su primera venta, pide su código de registro.')}`,
+{q:'¿Los contadores están en la lista de sujetos obligados de la UAFE?',o:['Sí, la lista de la UAFE incluye a los contadores','No, solo los bancos','Solo si trabajan en el Estado','Solo si tienen más de 10 clientes'],a:0,e:'La página oficial de la UAFE incluye a los contadores entre los sujetos obligados.'}]},
+{t:'El sistema de prevención',S:[
+`<h3>Lo que debe tener cada sujeto obligado</h3>${T(['Elemento','Para qué sirve'],[['Oficial de cumplimiento','La persona que vigila, analiza y presenta los reportes'],['Manual de prevención','Las reglas escritas del negocio para prevenir el lavado'],['Matriz de riesgos','Ubicar qué clientes, productos o zonas son más riesgosos'],['Capacitación anual','Que todo el personal sepa reconocer una alerta'],['SISLAFT','El sistema en línea de la UAFE donde se presenta todo']],true)}`,
+`<h3>Guardar la información 10 años</h3><p>La ley pide guardar los registros de cada cliente y operación durante <b>10 años</b> después de terminar la relación o de la última operación.</p>${C('Consejo','Arma una carpeta por cliente con su cédula o RUC, sus datos, el origen de sus fondos y las operaciones que hizo. Si la UAFE pregunta, lo tienes a mano.')}`,
+{q:'¿Cuántos años se guardan los registros de los clientes para la UAFE?',o:['5 años','7 años','Hasta el cierre del año','10 años'],a:3,e:'La ley pide 10 años después de terminar la relación o de la última operación.'}]}
+],Q:[
+{q:'¿Qué busca el lavado de activos?',o:['Pagar menos impuestos','Que dinero de un delito parezca legal','Cambiar dólares a otra moneda','Ahorrar en el banco'],a:1,e:'Lavar es dar apariencia legal a dinero de origen ilícito.'},
+{q:'Comprar una casa con dinero ya «movido» muchas veces corresponde a la etapa de…',o:['Integración','Estratificación','Colocación','Ninguna'],a:0,e:'En la integración el dinero vuelve como si fuera legal, por ejemplo en bienes.'},
+{q:'¿A quién informa la UAFE cuando encuentra indicios de un delito?',o:['Al SRI','Al IESS','A la Fiscalía','Al municipio'],a:2,e:'La UAFE analiza y, si hay indicios, informa a la Fiscalía.'},
+{q:'¿Cuál de estos negocios es sujeto obligado?',o:['Una tienda de barrio','Una papelería','Una peluquería','Una concesionaria de vehículos'],a:3,e:'La venta de vehículos está en la lista de la UAFE.'},
+{q:'¿Dónde ve tu cliente si debe registrarse en la UAFE?',o:['En su factura de luz','En su certificado de RUC','En el IESS','En su cuenta bancaria'],a:1,e:'Desde septiembre de 2025 el certificado de RUC lo indica.'},
+{q:'Operar sin código de registro de la UAFE es…',o:['Permitido el primer año','Una infracción leve','Una infracción muy grave','Un trámite opcional'],a:2,e:'Es una infracción muy grave según la ley.'},
+{q:'¿Quién presenta los reportes y vigila el sistema de prevención?',o:['El cliente','El banco','El SRI','El oficial de cumplimiento'],a:3,e:'El oficial de cumplimiento es el responsable.'},
+{q:'¿En qué sistema se presentan los reportes a la UAFE?',o:['SISLAFT','SRI en línea','SUT','Sistema de Empleadores'],a:0,e:'Todo se presenta en el SISLAFT de la UAFE.'}
+]},
+/* ---------- Nivel 2 ---------- */
+{t:'Conocer al cliente y analizar cada operación',L:[
+{t:'La debida diligencia',S:[
+`<h3>Conocer bien a quién le vendes</h3><p>La <b>debida diligencia</b> es averiguar quién es el cliente antes y durante la relación:</p><ol><li><b>Identificarlo</b>: cédula, RUC o pasaporte, y verificar que sean reales.</li><li>Saber quién es el <b>beneficiario final</b>: la persona que de verdad se beneficia o controla, aunque compre a nombre de otro.</li><li>Entender su <b>actividad</b> y el <b>origen de sus fondos</b>.</li><li>Revisar si es una <b>persona expuesta políticamente (PEP)</b>: alguien con un cargo público importante, o un familiar o socio cercano.</li><li>Seguir mirando sus operaciones mientras dure la relación.</li></ol>`,
+`<h3>Tres niveles según el riesgo</h3>${T(['Nivel','Cuándo','Qué se hace'],[['Simplificada','Riesgo bajo','Lo básico, con menos documentos'],['Estándar','Riesgo normal','Identificar, verificar y conocer la actividad'],['Reforzada','Riesgo alto: PEP, montos grandes, operaciones raras','Pedir más pruebas, revisar fuentes públicas y que lo apruebe un nivel superior']],true)}${C('Ejemplo','Un cliente nuevo compra un auto de USD 40.000 y resulta ser un alcalde en funciones. Es una PEP: se aplica debida diligencia reforzada.')}`,
+{q:'Un señor compra una camioneta, pero la paga una empresa de su hermano. ¿Qué debes averiguar?',o:['Nada, el pago llegó','Quién es el beneficiario final y por qué paga otra persona','Solo el color de la camioneta','El número de placa'],a:1,e:'Cuando paga un tercero hay que saber quién se beneficia de verdad y por qué.'}]},
+{t:'Las señales de alerta',S:[
+`<h3>Situaciones que se salen de lo normal</h3><ul><li>Pagos grandes en <b>efectivo</b>, sobre todo en billetes pequeños.</li><li>Pagos <b>partidos</b> en varias veces para no llegar a USD 10.000.</li><li>Un <b>tercero</b> paga sin relación clara con el cliente.</li><li>El cliente <b>no quiere dar datos</b> o da datos que no cuadran.</li><li>Prisa exagerada o cambios de último momento en el nombre del comprador.</li><li>Precios muy por encima o por debajo del mercado.</li><li>Operaciones que no van con lo que el cliente dice que hace.</li></ul>`,
+`<h3>Una alerta no es un delito</h3><p>Una señal de alerta solo dice: <b>«mira con más cuidado»</b>. El oficial de cumplimiento analiza la operación y decide si es inusual e injustificada. Recién ahí se reporta como sospechosa.</p>${C('Ejemplo','Una profesora jubilada paga una casa de playa en efectivo. Es una alerta. Si muestra que vendió su casa de Quito el mes pasado y el dinero viene de ahí, la operación tiene explicación.')}`,
+{q:'Un cliente paga USD 9.500 un lunes y USD 9.500 el miércoles por el mismo bien, siempre en efectivo. ¿Qué ves?',o:['Nada raro','Un descuento','Una señal de alerta: pagos partidos para no llegar al umbral','Un error del banco'],a:2,e:'Partir los pagos para no llegar a USD 10.000 es una señal de alerta clásica.'}]},
+{t:'Cómo sumar para el umbral',S:[
+`<h3>El umbral de USD 10.000</h3><p>Se reportan en el RESU:</p><ul><li>Las operaciones <b>individuales</b> de USD 10.000 o más.</li><li>Las operaciones <b>múltiples</b> que juntas lleguen a USD 10.000 o más, si son en beneficio de <b>una misma persona</b> dentro de un mes.</li></ul><p>No importa si se pagó en efectivo, con cheque o por transferencia.</p>`,
+`<h3>Practica la suma</h3>${T(['Cliente','Operaciones del mes','Total','¿Va al RESU?'],[['Cliente A','Una venta de 12.000','12.000','Sí, individual'],['Cliente B','4.000 + 3.500 + 3.000','10.500','Sí, múltiples'],['Cliente C','6.000 + 3.000','9.000','No llega'],['Cliente D','8.000 en junio y 8.000 en julio','8.000 cada mes','No, son meses distintos']],true)}`,
+{q:'Un mismo cliente hace en el mes tres pagos de USD 3.400. ¿Va al RESU?',o:['Sí, suman USD 10.200','No, cada pago es pequeño','Solo si pagó en efectivo','Solo el último pago'],a:0,e:'3 × 3.400 = 10.200: las operaciones múltiples de una misma persona en el mes se suman.'}]}
+],Q:[
+{q:'¿Qué es la debida diligencia?',o:['Pagar a tiempo','Declarar el IVA','Emitir la factura','Conocer al cliente, su actividad y el origen de sus fondos'],a:3,e:'Es conocer bien al cliente antes y durante la relación.'},
+{q:'El beneficiario final es…',o:['El vendedor','Quien de verdad se beneficia o controla la operación','El banco','El oficial de cumplimiento'],a:1,e:'Es la persona que de verdad se beneficia, aunque compre a nombre de otro.'},
+{q:'Una PEP es…',o:['Una persona con un cargo público importante, o su familiar o socio cercano','Un cliente con deudas','Un proveedor extranjero','Un empleado nuevo'],a:0,e:'Persona expuesta políticamente.'},
+{q:'Con una PEP se aplica debida diligencia…',o:['Simplificada','Estándar','Reforzada','Ninguna'],a:2,e:'Es un caso de mayor riesgo: diligencia reforzada.'},
+{q:'¿Cuál es una señal de alerta?',o:['El cliente pide factura','El cliente pide garantía','El cliente paga con tarjeta','El cliente parte los pagos para no llegar a USD 10.000'],a:3,e:'Fraccionar pagos para evitar el umbral es una alerta.'},
+{q:'Una señal de alerta significa que…',o:['Hay un delito seguro','Hay que mirar con más cuidado','Se cancela la venta','Se avisa al cliente'],a:1,e:'Es un aviso para analizar, no una prueba de delito.'},
+{q:'Cliente con pagos de 5.000 y 4.000 en el mismo mes. ¿Va al RESU?',o:['Sí','Solo si es en efectivo','No, suman 9.000','Solo si es PEP'],a:2,e:'No llega a USD 10.000.'},
+{q:'¿Importa la forma de pago para el umbral?',o:['Sí, solo cuenta el efectivo','Solo las tarjetas','Solo cuentan los cheques','No, cuenta efectivo, cheque o transferencia'],a:3,e:'El umbral se aplica sin importar la forma de pago.'}
+]},
+/* ---------- Nivel 3 ---------- */
+{t:'El RESU y el NO RESU',L:[
+{t:'Qué es el RESU',S:[
+`<h3>Reporte de operaciones sobre el umbral</h3><ul><li>Incluye las operaciones de <b>USD 10.000 o más</b> y las múltiples que lleguen a esa cifra para una misma persona en el mes.</li><li>Incluye también las transferencias electrónicas.</li><li>Se presenta <b>dentro de los primeros 15 días de cada mes</b>, por el mes anterior.</li><li>Si hay una causa justificada, se puede pedir una prórroga de hasta <b>3 días</b>, siempre dentro del plazo.</li></ul><p class="note">Base legal: artículo 58 de la ley.</p>`,
+`<h3>Qué datos reunir</h3><p>El formulario del SISLAFT pide, en resumen:</p>${T(['Grupo','Datos'],[['Cliente','Nombre, cédula, RUC o pasaporte, nacionalidad, dirección y actividad'],['Beneficiario final','Si es otra persona, sus datos'],['Operación','Fecha, tipo (venta, servicio, préstamo), bien o servicio, monto y moneda'],['Pago','Forma de pago: efectivo, cheque, transferencia o tarjeta']],true)}${C('Consejo','Pide estos datos en el momento de la venta. Es mucho más difícil conseguirlos un mes después.')}`,
+{q:'¿Hasta cuándo se presenta el RESU de las operaciones de junio?',o:['Hasta el 15 de julio','Hasta el 15 de junio','Hasta el 31 de julio','Hasta el 15 de agosto'],a:0,e:'Dentro de los primeros 15 días del mes siguiente: hasta el 15 de julio.'}]},
+{t:'El RESU paso a paso',S:[
+`<h3>Del registro de ventas al reporte</h3><ol><li>Saca la lista de <b>todas las operaciones del mes</b>.</li><li>Agrúpalas por cliente y suma.</li><li>Marca las individuales de USD 10.000 o más y los clientes cuyo total llega a esa cifra.</li><li>Completa los datos que falten de cada cliente.</li><li>Entra al <b>SISLAFT</b>, carga el reporte y revisa que no tenga errores.</li><li>Envía y <b>guarda la constancia</b> en la carpeta del mes.</li></ol>`,
+`<h3>Ejemplo: una inmobiliaria en mayo</h3>${T(['Cliente','Operación','Monto','¿RESU?'],[['Cliente 1','Entrada de un departamento','15.000','Sí'],['Cliente 2','Dos cuotas de 5.500','11.000','Sí, suman'],['Cliente 3','Arriendo de oficina','1.200','No'],['Cliente 4','Reserva de una casa','2.000','No']],true)}<p>El RESU de mayo lleva 2 clientes y se presenta hasta el <b>15 de junio</b>.</p>`,
+{q:'En el ejemplo de la inmobiliaria, ¿por qué entra el Cliente 2?',o:['Porque pagó en efectivo','Porque sus dos cuotas suman USD 11.000 en el mes','Porque es extranjero','Porque pidió factura'],a:1,e:'Las operaciones múltiples de una misma persona en el mes se suman: 5.500 + 5.500 = 11.000.'}]},
+{t:'El NO RESU',S:[
+`<h3>Cuando no hubo operaciones sobre el umbral</h3><p>Si en el mes no hubo ninguna operación que llegue a USD 10.000, se registra el <b>NO RESU</b>: el aviso de que no existen reportes sobre el umbral.</p><ul><li>Se registra en el SISLAFT.</li><li>Plazo: <b>término de 10 días</b> después del fin de cada mes.</li><li>«Término» quiere decir <b>días hábiles</b>: no cuentan sábados, domingos ni feriados.</li></ul><p class="note">Base legal: artículo 59 de la ley. La Resolución UAFE-DG-2026-0017 también lo nombra aparte.</p>`,
+`<h3>Contar 10 días hábiles</h3>${C('Ejemplo','Junio de 2026 terminó un martes. El 1 de julio (miércoles) es el día hábil 1. Contando de lunes a viernes: 1, 2, 3, 6, 7, 8, 9, 10, 13 y 14 de julio. El NO RESU de junio vence el <b>14 de julio</b>.')}<p>Ojo: el RESU vence el día 15 del mes, pero el NO RESU se cuenta en días hábiles. Son plazos distintos.</p>`,
+{q:'En el mes no hubo ninguna operación de USD 10.000 o más. ¿Qué haces?',o:['Nada','Presentas un ROS','Registras el NO RESU en el término de 10 días hábiles','Esperas al mes siguiente'],a:2,e:'Cuando no hay operaciones sobre el umbral se registra el NO RESU.'}]}
+],Q:[
+{q:'El RESU se presenta…',o:['Dentro de los primeros 15 días de cada mes','Cada año en enero','Solo cuando la UAFE lo pide','Cada semestre'],a:0,e:'Dentro de los primeros 15 días de cada mes, por el mes anterior.'},
+{q:'Prórroga máxima del RESU, si se pide con causa justificada:',o:['1 día','30 días','10 días','3 días'],a:3,e:'Hasta 3 días, pedidos dentro del plazo.'},
+{q:'¿Qué operación va al RESU?',o:['Una venta de USD 9.999','Una venta de USD 10.000','Una venta de USD 500','Un arriendo de USD 1.000'],a:1,e:'Desde USD 10.000, inclusive.'},
+{q:'El NO RESU se registra cuando…',o:['No hubo operaciones sobre el umbral','Hubo operaciones sospechosas','El cliente pagó con tarjeta','Se vendió a crédito'],a:0,e:'Es el aviso de que no hubo operaciones sobre el umbral.'},
+{q:'Plazo del NO RESU:',o:['15 días calendario','5 días','Término de 10 días hábiles después del fin del mes','30 días'],a:2,e:'Término de 10 días: se cuentan solo días hábiles.'},
+{q:'«Término» en la ley significa…',o:['Días calendario','Meses','Semanas','Días hábiles'],a:3,e:'En un término no cuentan fines de semana ni feriados.'},
+{q:'Después de enviar el RESU, ¿qué haces?',o:['Borras los datos','Guardas la constancia','Llamas al cliente','Nada'],a:1,e:'La constancia se guarda con los registros (10 años).'},
+{q:'¿Qué dato del cliente NO necesitas para el RESU?',o:['Su identificación','Su actividad','Su color favorito','La forma de pago'],a:2,e:'El RESU pide identificación, actividad, la operación y la forma de pago.'}
+]},
+/* ---------- Nivel 4 ---------- */
+{t:'El ROS y el NO ROS',L:[
+{t:'Qué es una operación sospechosa',S:[
+`<h3>Inusual y sin explicación</h3><p>Una operación es sospechosa cuando hay <b>motivos razonables</b> para pensar que el dinero viene de un delito. Normalmente es:</p><ul><li><b>Inusual</b>: no va con el perfil del cliente.</li><li><b>Injustificada</b>: el cliente no puede explicarla o su explicación no cuadra.</li></ul><p>Se reporta <b>sin importar el monto</b>, también si la operación solo se <b>intentó</b> y no se cerró.</p>`,
+`<h3>El plazo del ROS</h3><ul><li>Se presenta en el <b>término de 5 días</b> desde que se conoce la operación sospechosa.</li><li>La UAFE puede dar hasta <b>3 días más</b> si se pide con motivo.</li><li>Algunos materiales antiguos dicen 4 días: hoy la ley dice 5.</li></ul><p class="note">Base legal: artículo 57 de la ley y Resolución UAFE-DG-2026-0007, vigente desde el 29 de abril de 2026.</p>`,
+{q:'Un cliente intenta comprar un auto con USD 3.000 en billetes de 5 y se va cuando le piden la cédula. No compró. ¿Se reporta?',o:['No, porque no compró','No, porque es menos de USD 10.000','Solo si vuelve','Sí, si el análisis concluye que es sospechosa: las operaciones intentadas también se reportan'],a:3,e:'El ROS no depende del monto y cubre también las operaciones intentadas.'}]},
+{t:'Cómo se presenta el ROS',S:[
+`<h3>Paso a paso</h3><ol><li>El oficial de cumplimiento analiza la alerta y deja por escrito su análisis.</li><li>Si concluye que es sospechosa, entra al <b>SISLAFT</b>.</li><li>Llena el formulario con los datos del cliente y de la operación, y explica por qué es sospechosa.</li><li>Adjunta los documentos (cada archivo hasta 8 MB). Si el cliente tiene pasaporte, adjunta su imagen.</li><li>Envía y guarda la constancia.</li></ol>`,
+`<h3>Lo más importante: confidencialidad</h3><p>Nadie puede contarle al cliente, ni a otras personas, que se envió un ROS o que se está revisando una operación.</p>${C('Ojo','Decirle al cliente «te vamos a reportar» es una infracción muy grave. Atiéndelo con normalidad y deja que la UAFE haga su trabajo.')}`,
+{q:'El cliente pregunta si lo van a reportar a la UAFE. ¿Qué haces?',o:['No revelas nada y lo atiendes con normalidad','Le cuentas la verdad','Le das una copia del ROS','Cancelas el ROS'],a:0,e:'Revelar un ROS es una infracción muy grave. La información es confidencial.'}]},
+{t:'El NO ROS',S:[
+`<h3>Cuando no hubo operaciones sospechosas</h3><ul><li>Si en el mes no hubo ningún ROS, se registra el <b>NO ROS</b> en el SISLAFT.</li><li>Plazo: <b>término de 10 días</b> (hábiles) después del fin de cada mes, igual que el NO RESU.</li></ul><p class="note">Base legal: artículo 59 de la ley.</p>`,
+`<h3>El cambio de 2026</h3><p>Desde la Resolución UAFE-DG-2026-0007, al registrar el NO ROS <b>ya no se sube el informe del oficial de cumplimiento</b>. En su lugar se marca la casilla <b>«Declaración de aceptación»</b>.</p>${C('Ojo','El informe no desaparece: el oficial de cumplimiento lo sigue haciendo, firmando y guardando. Solo ya no se sube.')}`,
+{q:'Al registrar el NO ROS en 2026, ¿qué cambió?',o:['Ya no hay que registrarlo','Ya no se sube el informe del oficial: se marca la declaración de aceptación','Ahora se presenta cada año','Ahora lo presenta el cliente'],a:1,e:'Se reemplazó la carga del informe por la casilla de declaración de aceptación. El informe se sigue haciendo y guardando.'}]}
+],Q:[
+{q:'Una operación sospechosa se reporta…',o:['Solo si pasa de USD 10.000','Solo si es en efectivo','Sin importar el monto','Solo si el cliente es extranjero'],a:2,e:'El ROS no depende del monto.'},
+{q:'Plazo del ROS desde que se conoce la operación:',o:['Término de 5 días','15 días','10 días','30 días'],a:0,e:'Término de 5 días, con hasta 3 de prórroga.'},
+{q:'Una operación intentada que no se cerró…',o:['No se reporta','Va al NO RESU','Va al RESU','También puede reportarse como ROS'],a:3,e:'La ley incluye operaciones realizadas o intentadas.'},
+{q:'¿Quién decide si una operación es sospechosa?',o:['El cliente','El oficial de cumplimiento, después de analizarla','El vendedor','El SRI'],a:1,e:'El oficial analiza la alerta y decide.'},
+{q:'Contarle al cliente que se envió un ROS es…',o:['Una infracción muy grave','Permitido','Obligatorio','Una infracción leve'],a:0,e:'La confidencialidad es obligatoria.'},
+{q:'Si en el mes no hubo operaciones sospechosas, se registra…',o:['El RESU','El ROS','El NO ROS','Nada'],a:2,e:'El NO ROS avisa que no hubo operaciones sospechosas.'},
+{q:'Plazo del NO ROS:',o:['Fin de año','Los primeros 15 días del mes','5 días','Término de 10 días después del fin del mes'],a:3,e:'Término de 10 días hábiles.'},
+{q:'Tamaño máximo de cada archivo adjunto al ROS:',o:['1 MB','8 MB','2 MB','Sin límite'],a:1,e:'Desde 2026, hasta 8 MB por archivo.'}
+]},
+/* ---------- Nivel 5 ---------- */
+{t:'Calendario, sanciones y caso práctico',L:[
+{t:'El calendario del mes',S:[
+`<h3>Lo que se presenta cada mes</h3>${T(['Reporte','Cuándo se presenta','Plazo'],[['ROS','Cuando hay una operación sospechosa','Término de 5 días desde que se conoce'],['RESU','Si hubo operaciones de USD 10.000 o más','Primeros 15 días del mes siguiente'],['NO RESU','Si no hubo operaciones sobre el umbral','Término de 10 días después del fin del mes'],['NO ROS','Si no hubo ROS en el mes','Término de 10 días después del fin del mes'],['RIA','Cuando la UAFE pide información adicional','El que fije la UAFE']],true)}${C('Regla fácil','Cada mes presentas RESU <b>o</b> NO RESU, y ROS <b>o</b> NO ROS. Nunca te quedas sin presentar nada.')}`,
+`<h3>La nueva norma de noviembre de 2026</h3><p>La <b>Resolución UAFE-DG-2026-0017</b> fue firmada el 19 de noviembre de 2026 y <b>rige desde su publicación en el Registro Oficial</b>. Para los sujetos obligados bajo control de la UAFE pide:</p><ul><li>Manual de prevención y matriz de riesgos registrados en el SISLAFT.</li><li>Debida diligencia también con empleados y proveedores.</li><li>Oficial de cumplimiento titular y suplente, y capacitación anual.</li><li>El Informe Anual del Oficial de Cumplimiento (IAOC).</li><li>Actualizar toda la información en la UAFE en 15 días desde su publicación.</li></ul><p class="note">Revisa en la página de la UAFE si ya se publicó y desde qué fecha corre el plazo.</p>`,
+{q:'En un mes hubo una venta de USD 20.000 y ninguna operación sospechosa. ¿Qué se presenta?',o:['NO RESU y NO ROS','RESU y ROS','RESU y NO ROS','Nada'],a:2,e:'Hubo una operación sobre el umbral (RESU) y ninguna sospechosa (NO ROS).'}]},
+{t:'Las sanciones',S:[
+`<h3>Tres tipos de infracciones</h3>${T(['Tipo','Ejemplos','Multa (SBU)','En 2026 (SBU USD 482)'],[['Leve','No capacitar al personal','1 a 10','482 a 4.820'],['Grave','ROS incompleto o tarde; RESU, NO RESU o NO ROS tarde; no tener oficial de cumplimiento','11 a 20','5.302 a 9.640'],['Muy grave','No reportar un ROS; contarle al cliente; operar sin código; no guardar 10 años','21 a 40','10.122 a 19.280']],true)}<p class="note">Además puede haber responsabilidad penal. SBU = salario básico unificado.</p>`,
+{q:'Presentar tarde el NO ROS es una infracción…',o:['Leve','No es infracción','Muy grave','Grave'],a:3,e:'La ley la considera grave: multa de 11 a 20 SBU.'}]},
+{t:'Caso práctico: junio en Autos del Valle S.A.S.',S:[
+`<h3>Los datos</h3><p>Autos del Valle S.A.S. (empresa de ejemplo) vende autos y es sujeto obligado. En junio de 2026:</p><ol><li>El cliente P compra un auto de USD 18.000 por transferencia.</li><li>La clienta Q paga la entrada de un auto: USD 6.000 el 5 de junio y USD 5.000 el 20 de junio.</li><li>El cliente R compra repuestos por USD 3.000.</li><li>El cliente S quiere pagar un auto de USD 25.000 en efectivo, en billetes pequeños. Pide la factura a nombre de otra persona y no explica de dónde viene el dinero. La venta no se cierra.</li></ol><p>Antes de seguir, decide qué reporte corresponde a cada uno.</p>`,
+{q:'¿Qué clientes van al RESU de junio?',o:['P y Q','Solo P','P, Q y S','Todos'],a:0,e:'P: 18.000 en una operación. Q: 6.000 + 5.000 = 11.000 en el mes. S no compró, y R no llega.'},
+{q:'¿Qué se hace con el cliente S?',o:['Nada, porque no compró','Se analiza y, si es sospechosa, se presenta un ROS en el término de 5 días, sin avisarle','Se le pide que vuelva otro día','Va al RESU'],a:1,e:'Hay varias alertas: efectivo, tercero en la factura y origen sin explicar. Las operaciones intentadas también se reportan.'},
+`<h3>Lo que presenta Autos del Valle</h3>${T(['Reporte','¿Se presenta?','Hasta cuándo'],[['ROS del cliente S','Sí, si el análisis lo confirma','5 días hábiles desde que se conoció'],['RESU de junio (P y Q)','Sí','15 de julio'],['NO RESU','No: sí hubo operaciones sobre el umbral','—'],['NO ROS','No: en junio sí hubo un ROS','—']],true)}`,
+`<h3>Lo que aprendiste en este caso</h3><ul><li>Las operaciones de un mismo cliente en el mes se suman para el umbral.</li><li>El ROS no depende del monto y cubre operaciones intentadas.</li><li>Cada mes va RESU o NO RESU, y ROS o NO ROS.</li><li>Nunca se le dice al cliente que fue reportado.</li><li>Todo se guarda 10 años.</li></ul>${C('Siguiente paso','Arma tu calendario UAFE: anota el día 15 para el RESU y cuenta los 10 días hábiles para el NO RESU y el NO ROS de cada mes.')}`]}
+],Q:[
+{q:'Cada mes se presenta…',o:['Solo el RESU','Solo si hubo ventas','RESU o NO RESU, y ROS o NO ROS','Nada si no hubo ventas'],a:2,e:'Siempre hay algo que presentar: el reporte o su registro de no existencia.'},
+{q:'¿Desde cuándo rige la Resolución UAFE-DG-2026-0017?',o:['Desde su publicación en el Registro Oficial','Desde el 1 de enero de 2026','Desde que la firma el cliente','No rige'],a:0,e:'Su disposición final dice que rige desde su publicación en el Registro Oficial.'},
+{q:'No reportar una operación sospechosa es una infracción…',o:['Leve','Grave','No es infracción','Muy grave'],a:3,e:'Es muy grave: de 21 a 40 SBU.'},
+{q:'Multa máxima de una infracción grave en 2026:',o:['USD 4.820','USD 9.640','USD 19.280','USD 482'],a:1,e:'20 SBU × 482 = 9.640.'},
+{q:'En el caso de Autos del Valle, ¿por qué no se registra el NO ROS de junio?',o:['Porque en junio sí hubo un ROS','Porque olvidaron','Porque no hubo ventas','Porque es opcional'],a:0,e:'El NO ROS solo se registra cuando no hubo operaciones sospechosas.'},
+{q:'¿Por qué el cliente R no va al RESU?',o:['Porque pagó con tarjeta','Porque es repuesto','Porque USD 3.000 no llega al umbral','Porque es extranjero'],a:2,e:'No llega a USD 10.000 en el mes.'},
+{q:'La clienta Q pagó 6.000 y 5.000 en el mes. Eso es…',o:['Una operación individual','Nada que reportar','Una operación sospechosa','Operaciones múltiples que suman 11.000'],a:3,e:'Las operaciones múltiples de una misma persona en el mes se suman.'},
+{q:'¿Qué hace la UAFE con la información adicional que pide (RIA)?',o:['La publica','La usa para su análisis; se entrega en el plazo que fije','La envía al cliente','La borra'],a:1,e:'El RIA se entrega en el plazo que fije la UAFE y sirve para su análisis.'}
+]}
+]};
+
+</script>
+<script>
 /* Biblioteca: el curso base usa M y EJ ya cargados; los demás se agregan con window.C_<id> */
-window.ICO={base:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/>',contable:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1M12 11h1M15 11h1M8 15h1M12 15h1M15 15h1"/>',tributario:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',nomina:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>'};
+window.ICO={base:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/>',contable:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1M12 11h1M15 11h1M8 15h1M12 15h1M15 15h1"/>',tributario:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',uafe:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',nomina:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>'};
 window.CURSOS=[
  {id:'base',k:'Curso base',t:'Contabilidad paso a paso',d:'De cero a trabajar con personas naturales y empresas.',key:'conta-pasos-v2',M:window.M,EJ:window.EJ,
   G:[['Bases contables',0,4],['Tributario y laboral',5,7],['Herramientas y control',8,9]],
   p:'Diez niveles, de cero a trabajar con personas naturales y empresas, bajo la normativa tributaria y laboral del Ecuador. Aprueba cada evaluación con 70&nbsp;% para abrir el siguiente nivel.'},
  window.C_contable,
  window.C_tributario||{id:'tributario',k:'Curso práctico',t:'Asistente tributario',d:'SRI en línea, comprobantes, retenciones y declaraciones.',M:[]},
- window.C_nomina||{id:'nomina',k:'Curso práctico',t:'Asistente de nómina',d:'Rol de pagos, IESS, beneficios sociales y liquidaciones.',M:[]}
+ window.C_nomina||{id:'nomina',k:'Curso práctico',t:'Asistente de nómina',d:'Rol de pagos, IESS, beneficios sociales y liquidaciones.',M:[]},
+ window.C_uafe||{id:'uafe',k:'Curso práctico',t:'Reportes a la UAFE',d:'RESU, NO RESU, ROS y NO ROS paso a paso.',M:[]}
 ].filter(Boolean);
 </script>
 <script>
@@ -1398,7 +1531,7 @@ function cover(on){
     if(!c.M.length)return `<div class="cc soon"><span class="ic">${svg(c.id)}</span><span class="k">Próximamente</span><h3>${c.t}</h3><span class="cm">${c.d}</span><span class="go3">En preparación</span></div>`;
     const s=c===CC?st:loadSt(c.key),n=c.M.filter((_,j)=>(s.done[j]||0)>=.7).length,pc=Math.round(n/c.M.length*100),b=began(s);
     const go=b?(s.view==='taller'&&(c.EJ||[]).length?'Continuar en el Taller':'Continuar en el nivel '+(s.cur+1)):'Empezar';
-    return `<button class="cc" data-c="${i}"><span class="ic">${svg(c.id)}</span><span class="k">${c.k}</span><h3>${c.t}</h3><span class="cm">${c.M.length} niveles${(c.EJ||[]).length?' · '+c.EJ.length+' ejercicios':''}</span><span class="cm" style="margin:6px 0 4px"><span class="bar2"><i style="width:${pc}%"></i></span>${b?pc+' %':'Sin empezar'}</span><span class="go3">${go}<span aria-hidden="true">→</span></span></button>`}).join('')+`</div>`;
+    return `<button class="cc" data-c="${i}"><span class="ic">${svg(c.id)}</span><span class="k">${c.k}${c.nuevo?' <span class="nv">Nuevo</span>':''}</span><h3>${c.t}</h3><span class="cm">${c.M.length} niveles${(c.EJ||[]).length?' · '+c.EJ.length+' ejercicios':''}</span><span class="cm" style="margin:6px 0 4px"><span class="bar2"><i style="width:${pc}%"></i></span>${b?pc+' %':'Sin empezar'}</span><span class="go3">${go}<span aria-hidden="true">→</span></span></button>`}).join('')+`</div>`;
   scrollTo(0,0);
 }
 function enter(i){if(CC)save();useCourse(CUR[i]);st.started=true;try{localStorage.setItem(LAST,CUR[i].id)}catch(e){}draw();cover(false);scrollTo(0,0)}
